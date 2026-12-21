@@ -1,146 +1,242 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Twisty - Watch, Follow & Earn</title>
+<title>Twisty - Watch, Create & Connect</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-  body { background: #0d0d12; color: #fff; padding-bottom: 50px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { background: #F8F9FA; color: #111827; padding-bottom: 75px; }
 
-  header { background: #16161e; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #262632; position: sticky; top: 0; z-index: 100; }
-  header h1 { font-size: 20px; color: #ff3b5c; font-weight: 800; }
-  .header-btns { display: flex; gap: 8px; align-items: center; }
-  .user-pill { background: #262634; color: #ffd166; border: 1px solid #3c3c4e; padding: 6px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
-  .upload-btn { background: linear-gradient(135deg, #ff3b5c, #ff754b); color: #fff; border: none; padding: 7px 11px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; text-decoration: none; }
+  /* Clean Red & White Top Header */
+  header { background: #FFFFFF; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E5E7EB; position: sticky; top: 0; z-index: 100; }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand img { width: 28px; height: 28px; border-radius: 6px; }
+  .brand h1 { font-size: 20px; color: #E11D48; font-weight: 800; letter-spacing: -0.5px; }
+  
+  .header-right { display: flex; gap: 8px; align-items: center; }
+  .lang-select { background: #F3F4F6; border: 1px solid #D1D5DB; color: #111827; padding: 5px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .upload-pill { background: #E11D48; color: #FFFFFF; text-decoration: none; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
 
-  .container { max-width: 500px; margin: 0 auto; padding: 12px; }
-  .ad-box { background: #181822; border: 1px dashed #3a3a4a; border-radius: 8px; padding: 14px; text-align: center; margin: 12px 0; color: #888; font-size: 12px; }
+  .container { max-width: 500px; margin: 0 auto; }
 
-  .player-wrapper { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.7); }
+  /* Instagram Style Stories / Status Row */
+  .stories-bar { display: flex; gap: 14px; overflow-x: auto; padding: 14px 16px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB; scrollbar-width: none; }
+  .stories-bar::-webkit-scrollbar { display: none; }
+  .story-item { text-align: center; flex-shrink: 0; cursor: pointer; }
+  .story-ring { width: 62px; height: 62px; border-radius: 50%; padding: 2.5px; background: linear-gradient(45deg, #E11D48, #FB7185); margin: 0 auto 4px; }
+  .story-ring.add-story { background: #E5E7EB; }
+  .story-ring img, .story-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #FFFFFF; background: #FFF1F2; color: #E11D48; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
+  .story-item span { font-size: 11px; color: #374151; font-weight: 500; display: block; max-width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Video Feed Card (YouTube + Insta Clean Style) */
+  .feed-card { background: #FFFFFF; margin-top: 10px; border-top: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB; padding-bottom: 14px; }
+  .card-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
+  .c-info { display: flex; align-items: center; gap: 10px; }
+  .c-avatar { width: 36px; height: 36px; border-radius: 50%; background: #FFE4E6; color: #E11D48; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .c-info h4 { font-size: 14px; color: #111827; }
+  .c-info p { font-size: 11px; color: #6B7280; }
+  .follow-btn { background: #E11D48; color: #FFFFFF; border: none; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .follow-btn.following { background: #F3F4F6; color: #374151; border: 1px solid #D1D5DB; }
+
+  .player-box { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; }
   iframe { width: 100%; height: 100%; border: none; }
 
-  .ad-overlay { position: absolute; inset: 0; background: #14141c; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 16px; text-align: center; }
-  .ad-badge { align-self: flex-start; background: #ffd166; color: #000; font-size: 11px; font-weight: bold; padding: 3px 8px; border-radius: 4px; }
-  .ad-content { width: 100%; padding: 14px; background: #1e1e2a; border: 1px solid #333; border-radius: 8px; }
-  .skip-btn { align-self: flex-end; background: #333; color: #999; border: 1px solid #555; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: not-allowed; }
-  .skip-btn.ready { background: #ff3b5c; color: #fff; border-color: #ff3b5c; cursor: pointer; }
+  /* Clean White Ad Overlay */
+  .ad-overlay { position: absolute; inset: 0; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 16px; text-align: center; }
+  .ad-tag { align-self: flex-start; background: #FEF2F2; color: #E11D48; border: 1px solid #FECDD3; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+  .skip-btn { align-self: flex-end; background: #E5E7EB; color: #6B7280; border: none; padding: 8px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: not-allowed; }
+  .skip-btn.ready { background: #E11D48; color: #FFFFFF; cursor: pointer; }
 
-  .story-title { font-size: 18px; font-weight: bold; margin-top: 14px; color: #fff; }
-  .stats-line { font-size: 12px; color: #999; margin-top: 3px; }
-  
-  .creator-bar { display: flex; justify-content: space-between; align-items: center; background: #16161e; padding: 10px 12px; border-radius: 10px; margin-top: 10px; border: 1px solid #252532; }
-  .creator-left { display: flex; align-items: center; gap: 10px; }
-  .avatar { width: 38px; height: 38px; border-radius: 50%; background: #ff3b5c; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; }
-  .c-details h4 { font-size: 14px; color: #fff; }
-  .c-details span { font-size: 11px; color: #aaa; }
-  
-  .sub-btn { background: #fff; color: #000; border: none; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
-  .sub-btn.subscribed { background: #2a2a38; color: #ffd166; border: 1px solid #444; }
+  .video-meta { padding: 12px 14px 0; }
+  .video-meta h3 { font-size: 16px; color: #111827; margin-bottom: 4px; }
+  .video-meta .stats { font-size: 12px; color: #6B7280; margin-bottom: 10px; }
 
-  .action-row { display: flex; gap: 8px; margin-top: 10px; }
-  .act-btn { flex: 1; background: #1e1e28; border: 1px solid #2e2e3d; color: #ddd; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; }
-  .act-btn.liked { border-color: #ff3b5c; color: #ff3b5c; background: #2d1820; }
+  .ep-pills { display: flex; gap: 8px; margin-bottom: 10px; }
+  .ep-pill { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #E5E7EB; background: #F9FAFB; font-size: 12px; font-weight: 600; color: #374151; cursor: pointer; text-align: center; }
+  .ep-pill.active { background: #FFF1F2; border-color: #E11D48; color: #E11D48; }
 
-  .ep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-  .ep-btn { background: #1e1e28; border: 1px solid #2e2e3d; color: #fff; padding: 10px 6px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; }
-  .ep-btn.active { border-color: #ff3b5c; background: #2d1820; color: #ff3b5c; }
-  .ep-btn span { display: block; font-size: 10px; color: #888; margin-top: 2px; font-weight: normal; }
+  .social-actions { display: flex; gap: 10px; border-top: 1px solid #F3F4F6; padding-top: 10px; }
+  .s-btn { flex: 1; background: #F9FAFB; border: 1px solid #E5E7EB; padding: 8px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: #374151; cursor: pointer; text-align: center; }
+  .s-btn.liked { color: #E11D48; background: #FFF1F2; border-color: #FECDD3; }
 
-  .ep-info { margin-top: 12px; background: #16161e; padding: 12px; border-radius: 10px; }
-  .ep-info h4 { font-size: 14px; color: #ffd166; margin-bottom: 4px; }
-  .ep-info p { font-size: 12.5px; color: #bbb; line-height: 1.5; }
+  /* Shorts / Reels Section */
+  .shorts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px; }
+  .reel-card { background: #FFFFFF; border-radius: 12px; overflow: hidden; border: 1px solid #E5E7EB; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .reel-thumb { width: 100%; aspect-ratio: 9/14; background: #111; position: relative; }
+  .reel-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .reel-views { position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.7); color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; }
+  .reel-info { padding: 8px 10px; }
+  .reel-info h4 { font-size: 13px; color: #111827; margin-bottom: 2px; }
+  .reel-info p { font-size: 11px; color: #6B7280; }
 
-  .section-title { font-size: 16px; font-weight: bold; margin: 22px 0 10px; color: #fff; }
-  .long-list { display: flex; flex-direction: column; gap: 10px; }
-  .long-card { display: flex; gap: 12px; background: #16161e; border: 1px solid #252532; padding: 10px; border-radius: 10px; cursor: pointer; align-items: center; }
-  .long-thumb { width: 110px; height: 65px; background: #262634; border-radius: 6px; flex-shrink: 0; overflow: hidden; }
-  .long-thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .long-meta h3 { font-size: 14px; color: #fff; margin-bottom: 4px; }
-  .long-meta p { font-size: 11px; color: #999; }
+  /* Messages Section */
+  .msg-box { background: #FFFFFF; margin: 12px; border-radius: 12px; border: 1px solid #E5E7EB; padding: 14px; }
+  .msg-list { max-height: 260px; overflow-y: auto; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .msg-bubble { background: #F3F4F6; padding: 8px 12px; border-radius: 10px; font-size: 13px; }
+  .msg-bubble b { color: #E11D48; font-size: 11.5px; display: block; }
+  .msg-input-row { display: flex; gap: 8px; }
+  .msg-input-row input { flex: 1; padding: 10px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 13px; }
+  .msg-input-row button { background: #E11D48; color: #fff; border: none; padding: 0 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
 
-  .short-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .short-card { background: #16161e; border: 1px solid #252532; border-radius: 10px; overflow: hidden; cursor: pointer; }
-  .short-thumb { width: 100%; aspect-ratio: 9/12; background: #262634; position: relative; }
-  .short-thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .short-tag { position: absolute; top: 8px; left: 8px; background: rgba(255,59,92,0.9); font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 4px; }
-  .short-meta { padding: 8px; }
-  .short-meta h3 { font-size: 13px; color: #fff; margin-bottom: 2px; }
-  .short-meta p { font-size: 11px; color: #999; }
+  /* Profile & Creator Studio (Videos, Views, Dollars $) */
+  .profile-card { background: #FFFFFF; margin: 12px; border-radius: 14px; border: 1px solid #E5E7EB; padding: 20px 16px; text-align: center; }
+  .p-avatar { width: 76px; height: 76px; border-radius: 50%; background: #E11D48; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+  .p-name { font-size: 18px; font-weight: 700; color: #111827; }
+  .p-user { font-size: 13px; color: #6B7280; margin-bottom: 16px; }
 
-  .payout-card { margin-top: 24px; background: linear-gradient(135deg, #1b1b28, #251622); border: 1px solid #ff3b5c; padding: 16px; border-radius: 12px; }
-  .payout-card h3 { font-size: 16px; color: #ffd166; margin-bottom: 8px; text-align: center; }
-  .rate-row { display: flex; justify-content: space-between; background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 6px; margin-bottom: 6px; font-size: 12.5px; }
-  .rate-row b { color: #4ade80; }
-  .payout-note { font-size: 11px; color: #bbb; margin: 8px 0 12px; text-align: center; line-height: 1.4; }
-  .withdraw-btn { background: #22c55e; color: #000; border: none; padding: 9px 16px; border-radius: 6px; font-size: 12.5px; font-weight: bold; cursor: pointer; margin-left: 6px; }
-  .footer { text-align: center; margin-top: 24px; font-size: 11.5px; color: #777; }
+  .studio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .stat-tile { background: #F9FAFB; border: 1px solid #E5E7EB; padding: 12px 6px; border-radius: 10px; }
+  .stat-tile b { display: block; font-size: 17px; color: #E11D48; margin-bottom: 2px; }
+  .stat-tile span { font-size: 11px; color: #6B7280; font-weight: 600; }
+
+  .withdraw-btn { width: 100%; background: #E11D48; color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 8px; }
+  .logout-btn { width: 100%; background: #F3F4F6; color: #374151; border: 1px solid #D1D5DB; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+  /* Bottom 4-Tab Navigation Bar */
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #FFFFFF; border-top: 1px solid #E5E7EB; display: flex; justify-content: space-around; padding: 8px 0; z-index: 150; }
+  .nav-btn { background: none; border: none; color: #6B7280; font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+  .nav-btn span.ico { font-size: 20px; }
+  .nav-btn.active { color: #E11D48; }
+
+  .hidden { display: none; }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>🎬 Twisty</h1>
-  <div class="header-btns">
-    <span class="user-pill" id="userLabel" onclick="logoutUser()">👤 Account</span>
-    <a href="#" id="topUploadBtn" target="_blank" class="upload-btn">📤 Upload & Earn</a>
+  <div class="brand">
+    <img src="icon.png" alt="Twisty">
+    <h1>Twisty</h1>
+  </div>
+  <div class="header-right">
+    <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)">
+      <option value="en">🌐 English</option>
+      <option value="hi">🌐 हिंदी</option>
+      <option value="hinglish">🌐 Hinglish</option>
+    </select>
+    <a href="#" id="topUploadBtn" target="_blank" class="upload-pill">+ Upload</a>
   </div>
 </header>
 
 <div class="container">
-  <div class="ad-box">📢 Advertisement Space (Top Banner)</div>
 
-  <div class="player-wrapper" id="playerBox"></div>
-
-  <div class="story-title" id="mainStoryTitle">Story Name</div>
-  <div class="stats-line" id="storyStats">Loading Views...</div>
-
-  <div class="creator-bar">
-    <div class="creator-left">
-      <div class="avatar" id="creatorAvatar">R</div>
-      <div class="c-details">
-        <h4 id="creatorName">Creator</h4>
-        <span id="subCount">0 Followers</span>
+  <!-- TAB 1: HOME (STORIES + FOLLOWING FEED) -->
+  <div id="tabHome">
+    <!-- Your Status & Following Stories -->
+    <div class="stories-bar">
+      <div class="story-item" onclick="postStatus()">
+        <div class="story-ring add-story"><div class="story-avatar">+</div></div>
+        <span id="txtYourStatus">Your Status</span>
+      </div>
+      <div class="story-item" onclick="alert('MR. RISAIL YADAV: Welcome to Twisty! New episodes daily.')">
+        <div class="story-ring"><img src="risail.jpg" alt="Founder"></div>
+        <span>Risail Yadav</span>
+      </div>
+      <div class="story-item" onclick="loadStory('story1')">
+        <div class="story-ring"><div class="story-avatar">R</div></div>
+        <span>Rahul Verma</span>
+      </div>
+      <div class="story-item" onclick="loadStory('short1')">
+        <div class="story-ring"><div class="story-avatar">A</div></div>
+        <span>Ankit Stories</span>
       </div>
     </div>
-    <button class="sub-btn" id="subBtn" onclick="toggleSubscribe()">🔔 Follow</button>
-  </div>
 
-  <div class="action-row">
-    <button class="act-btn" id="likeBtn" onclick="toggleLike()">👍 Like (<span id="likeCount">0</span>)</button>
-    <button class="act-btn" onclick="shareWhatsApp()">📲 Share on WhatsApp</button>
-  </div>
+    <!-- Main Video Card -->
+    <div class="feed-card">
+      <div class="card-header">
+        <div class="c-info">
+          <div class="c-avatar" id="creatorAvatar">R</div>
+          <div>
+            <h4 id="creatorName">Rahul Verma</h4>
+            <p id="subCount">0 Followers</p>
+          </div>
+        </div>
+        <button class="follow-btn" id="subBtn" onclick="toggleSubscribe()">Follow</button>
+      </div>
 
-  <div class="ep-grid" id="epGrid"></div>
+      <div class="player-box" id="playerBox"></div>
 
-  <div class="ep-info">
-    <h4 id="epTitle">Episode Title</h4>
-    <p id="epSummary">Summary...</p>
-  </div>
+      <div class="video-meta">
+        <h3 id="mainStoryTitle">Story Title</h3>
+        <div class="stats" id="storyStats">0 Views • Twisty Originals</div>
+        <div class="ep-pills" id="epGrid"></div>
+        <p id="epSummary" style="font-size:12.5px; color:#4B5563; margin-bottom:12px;">Summary...</p>
 
-  <div class="ad-box">📢 Advertisement Space (Middle Banner)</div>
-
-  <div class="section-title">🎬 Aur Bhi Badi Kahaniyan (20–30 Min)</div>
-  <div class="long-list" id="longStoriesFeed"></div>
-
-  <div class="section-title">⚡ Chhoti Kahaniyan (2–3 Min Shorts)</div>
-  <div class="short-grid" id="shortStoriesFeed"></div>
-
-  <div class="payout-card">
-    <h3>💰 Twisty Creator Wallet & Rates</h3>
-    <div class="rate-row"><span>🎬 Long Drama (20–30 Min)</span><b>₹50 / 1,000 Views</b></div>
-    <div class="rate-row"><span>⚡ Short Drama (2–3 Min)</span><b>₹25 / 1,000 Views</b></div>
-    <div class="rate-row"><span>🏦 Minimum Withdrawal</span><b>₹500 (UPI at Withdrawal)</b></div>
-    <p class="payout-note">Upload ke samay UPI nahi mangi jayegi. Jab aapke ₹500 pure honge, tab niche Withdraw button dabakar UPI ID dein.</p>
-    <div style="text-align:center;">
-      <a href="#" id="bottomUploadBtn" target="_blank" class="upload-btn" style="padding: 9px 14px; font-size: 12.5px; display: inline-block;">🎥 Upload Video</a>
-      <button class="withdraw-btn" onclick="requestWithdraw()">💸 Withdraw (₹500+)</button>
+        <div class="social-actions">
+          <button class="s-btn" id="likeBtn" onclick="toggleLike()">👍 Like (<span id="likeCount">0</span>)</button>
+          <button class="s-btn" onclick="shareWhatsApp()">↗️ Share</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="footer">© 2026 Twisty Entertainment • Founded by Mr. Risail Yadav</div>
+  <!-- TAB 2: SHORTS & REELS -->
+  <div id="tabShorts" class="hidden">
+    <h3 style="padding:14px 14px 4px; font-size:16px; color:#111827;">🎬 Trending Shorts & Reels</h3>
+    <div class="shorts-grid" id="shortsFeed"></div>
+  </div>
+
+  <!-- TAB 3: MESSAGES -->
+  <div id="tabMessages" class="hidden">
+    <div class="msg-box">
+      <h3 style="font-size:15px; margin-bottom:10px; color:#111827;">💬 Community & Creator Messages</h3>
+      <div class="msg-list" id="chatList"></div>
+      <div class="msg-input-row">
+        <input type="text" id="chatInput" placeholder="Write a message...">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: PROFILE & CREATOR STUDIO -->
+  <div id="tabProfile" class="hidden">
+    <div class="profile-card">
+      <div class="p-avatar" id="profAvatar">U</div>
+      <div class="p-name" id="profName">User Name</div>
+      <div class="p-user" id="profUser">@username</div>
+
+      <div class="studio-grid">
+        <div class="stat-tile">
+          <b id="statVideos">0</b>
+          <span id="lblVideos">Videos</span>
+        </div>
+        <div class="stat-tile">
+          <b id="statViews">0</b>
+          <span id="lblViews">Total Views</span>
+        </div>
+        <div class="stat-tile">
+          <b id="statDollars">$0.00</b>
+          <span id="lblEarnings">Earnings ($)</span>
+        </div>
+      </div>
+
+      <p style="font-size:11.5px; color:#6B7280; margin-bottom:12px;">Rate: $0.60 (₹50) per 1,000 Long Views • Min Withdraw: $6.00 (₹500)</p>
+      <a href="#" id="profUploadBtn" target="_blank" class="withdraw-btn" style="display:block; text-decoration:none; margin-bottom:8px;">+ Upload New Video</a>
+      <button class="withdraw-btn" style="background:#111827;" onclick="requestWithdraw()">Withdraw Earnings (UPI / Bank)</button>
+      <button class="logout-btn" onclick="logoutUser()">Logout Account</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM 4-TAB NAVIGATION -->
+<div class="bottom-nav">
+  <button class="nav-btn active" id="navHome" onclick="switchTab('Home')">
+    <span class="ico">🏠</span><span id="navTxtHome">Home</span>
+  </button>
+  <button class="nav-btn" id="navShorts" onclick="switchTab('Shorts')">
+    <span class="ico">🎬</span><span id="navTxtShorts">Shorts</span>
+  </button>
+  <button class="nav-btn" id="navMessages" onclick="switchTab('Messages')">
+    <span class="ico">💬</span><span id="navTxtMessages">Messages</span>
+  </button>
+  <button class="nav-btn" id="navProfile" onclick="switchTab('Profile')">
+    <span class="ico">👤</span><span id="navTxtProfile">Profile</span>
+  </button>
 </div>
 
 <script>
@@ -153,7 +249,7 @@ const cdn = "https://www.gstatic" + ".com/firebasejs/9.23.0/firebase-";
 <script>
 const uploadFormUrl = "https://docs.google" + ".com/forms";
 document.getElementById('topUploadBtn').href = uploadFormUrl;
-document.getElementById('bottomUploadBtn').href = uploadFormUrl;
+document.getElementById('profUploadBtn').href = uploadFormUrl;
 
 const firebaseConfig = {
   apiKey: "AIzaSyBbDt9QCpKMhjwkOaPyE8xpsYn-9aNd1Z8",
@@ -170,7 +266,35 @@ const auth = firebase.auth();
 const db = firebase.database();
 
 let currentUser = null;
-let currentUsername = "";
+let userData = { name: "User", username: "user", videosCount: 0, totalViews: 0 };
+
+const langData = {
+  en: { status: "Your Status", home: "Home", shorts: "Shorts", msgs: "Messages", prof: "Profile", vids: "Videos", views: "Total Views", earn: "Earnings ($)" },
+  hi: { status: "आपका स्टेटस", home: "होम", shorts: "शॉर्ट्स", msgs: "मैसेज", prof: "प्रोफ़ाइल", vids: "वीडियो", views: "कुल व्यूज", earn: "कमाई ($)" },
+  hinglish: { status: "Your Status", home: "Home", shorts: "Reels", msgs: "Messages", prof: "Profile", vids: "Videos", views: "Views", earn: "Dollars ($)" }
+};
+
+function changeLanguage(lang) {
+  const t = langData[lang] || langData.en;
+  document.getElementById('txtYourStatus').innerText = t.status;
+  document.getElementById('navTxtHome').innerText = t.home;
+  document.getElementById('navTxtShorts').innerText = t.shorts;
+  document.getElementById('navTxtMessages').innerText = t.msgs;
+  document.getElementById('navTxtProfile').innerText = t.prof;
+  document.getElementById('lblVideos').innerText = t.vids;
+  document.getElementById('lblViews').innerText = t.views;
+  document.getElementById('lblEarnings').innerText = t.earn;
+}
+
+function switchTab(tabName) {
+  ['Home', 'Shorts', 'Messages', 'Profile'].forEach(t => {
+    document.getElementById('tab' + t).classList.add('hidden');
+    document.getElementById('nav' + t).classList.remove('active');
+  });
+  document.getElementById('tab' + tabName).classList.remove('hidden');
+  document.getElementById('nav' + tabName).classList.add('active');
+  window.scrollTo(0, 0);
+}
 
 auth.onAuthStateChanged(user => {
   if (!user) {
@@ -178,27 +302,65 @@ auth.onAuthStateChanged(user => {
     return;
   }
   currentUser = user;
-  db.ref(`users/${user.uid}`).once('value', snap => {
+  db.ref(`users/${user.uid}`).on('value', snap => {
     if (snap.exists()) {
-      currentUsername = snap.val().username;
-      document.getElementById('userLabel').innerText = `@${currentUsername} (Logout)`;
+      userData = snap.val();
+      document.getElementById('profName').innerText = userData.name || "Creator";
+      document.getElementById('profUser').innerText = `@${userData.username}`;
+      document.getElementById('profAvatar').innerText = (userData.name || "U").charAt(0).toUpperCase();
+
+      const vids = userData.videosCount || 0;
+      const views = userData.totalViews || 0;
+      const dollars = ((views / 1000) * 0.60).toFixed(2);
+      document.getElementById('statVideos').innerText = vids;
+      document.getElementById('statViews').innerText = views;
+      document.getElementById('statDollars').innerText = `$${dollars}`;
     }
   });
   syncRealtimeStats();
+  loadMessages();
 });
 
+function postStatus() {
+  const txt = prompt("Write your Status / Update:");
+  if (txt && currentUser) {
+    db.ref('messages').push({ user: `@${userData.username} (Status)`, text: txt });
+    alert("✅ Status posted!");
+  }
+}
+
+function sendMessage() {
+  const inp = document.getElementById('chatInput');
+  const txt = inp.value.trim();
+  if (!txt || !currentUser) return;
+  db.ref('messages').push({ user: `@${userData.username}`, text: txt });
+  inp.value = '';
+}
+
+function loadMessages() {
+  db.ref('messages').limitToLast(20).on('value', snap => {
+    const list = document.getElementById('chatList');
+    list.innerHTML = '';
+    snap.forEach(child => {
+      const m = child.val();
+      const div = document.createElement('div');
+      div.className = 'msg-bubble';
+      div.innerHTML = `<b>${m.user}</b>${m.text}`;
+      list.appendChild(div);
+    });
+  });
+}
+
 function logoutUser() {
-  if (confirm("Kya aap Twisty se Logout karna chahte hain?")) {
+  if (confirm("Logout from Twisty?")) {
     auth.signOut().then(() => window.location.replace("index.html"));
   }
 }
 
 function requestWithdraw() {
-  const upi = prompt("Apna UPI ID dalein (Minimum ₹500 balance hona zaroori hai):");
-  if (upi && upi.includes('@')) {
-    alert(`✅ Withdrawal request (@${currentUsername} -> ${upi}) submit ho gayi hai! Valid views verify hone ke baad 24-72 ghante mein payment bhej di jayegi.`);
-  } else if (upi) {
-    alert("❌ Sahi UPI ID dalein (jaise: naam@okaxis ya number@ybl)");
+  const upi = prompt("Enter your UPI ID or PayPal Email (Minimum $6.00 / ₹500):");
+  if (upi) {
+    alert(`✅ Withdrawal request submitted for @${userData.username} (${upi}).`);
   }
 }
 
@@ -208,12 +370,11 @@ const allStories = {
     title: "Naukar Bana Crorepati",
     creatorId: "rahul_verma",
     creatorName: "Rahul Verma",
-    subtitle: "3 Full Episodes • 25 Min Each",
     ytThumb: "dQw4w9WgXcQ",
     episodes: [
-      { id: 1, title: "Part 1: Gareeb Naukar Ki Beizzati", ytId: "dQw4w9WgXcQ", start: 0, end: 1500, adSeconds: 0, summary: "Ek ameer parivar apne naye naukar ka mazak udata hai, bina yeh jaane ki woh ek bade business empire ka asli malik hai." },
-      { id: 2, title: "Part 2: Asli Pehchan Ka Raaz", ytId: "dQw4w9WgXcQ", start: 0, end: 1500, adSeconds: 60, summary: "Ghar ki beti ko naukar par shak hota hai aur ek purani diary se bada raaz khulta hai." },
-      { id: 3, title: "Part 3: Board Meeting Mein Dhamaka", ytId: "dQw4w9WgXcQ", start: 0, end: 1500, adSeconds: 60, summary: "Jab company bikne ki kagar par hoti hai, tab naukar apna asli roop sabke saamne lata hai." }
+      { id: 1, title: "Part 1: The Hidden Heir", ytId: "dQw4w9WgXcQ", start: 0, end: 1500, adSeconds: 0, summary: "A wealthy family mocks their new servant without knowing he owns their entire business empire." },
+      { id: 2, title: "Part 2: The Secret Diary", ytId: "dQw4w9WgXcQ", start: 0, end: 1500, adSeconds: 30, summary: "An old diary reveals the truth behind his humble disguise." },
+      { id: 3, title: "Part 3: Boardroom Twist", ytId: "dQw4w9WgXcQ", start: 0, end: 1500, adSeconds: 30, summary: "When the company faces bankruptcy, the true owner steps forward." }
     ]
   },
   short1: {
@@ -221,12 +382,11 @@ const allStories = {
     title: "Ek Thappad Ka Badla",
     creatorId: "ankit_stories",
     creatorName: "Ankit Stories",
-    subtitle: "3 Short Parts • 3 Min Each",
     ytThumb: "dQw4w9WgXcQ",
     episodes: [
-      { id: 1, title: "Short 1: Interview Mein Apman", ytId: "dQw4w9WgXcQ", start: 0, end: 180, adSeconds: 0, summary: "Interview dene aaye ladke ko guard dhakke maar kar bahar nikal deta hai." },
-      { id: 2, title: "Short 2: Malik Ki Entry", ytId: "dQw4w9WgXcQ", start: 180, end: 360, adSeconds: 30, summary: "Agle hi pal company ke sabse bade investor wahan pahunchte hain aur guard ke hosh ud jate hain." },
-      { id: 3, title: "Short 3: Sabak", ytId: "dQw4w9WgXcQ", start: 360, end: 540, adSeconds: 30, summary: "Dekhiye kaise bina gussa kiye hero ne sabko unki aukaat dikhayi." }
+      { id: 1, title: "Short 1: Interview", ytId: "dQw4w9WgXcQ", start: 0, end: 180, adSeconds: 0, summary: "Security throws out a young candidate before the interview." },
+      { id: 2, title: "Short 2: Entry", ytId: "dQw4w9WgXcQ", start: 180, end: 360, adSeconds: 15, summary: "Moments later, the chief investor arrives and recognizes him." },
+      { id: 3, title: "Short 3: Lesson", ytId: "dQw4w9WgXcQ", start: 360, end: 540, adSeconds: 15, summary: "A calm response teaches everyone respect." }
     ]
   }
 };
@@ -239,46 +399,39 @@ let viewTimer = null;
 function toggleSubscribe() {
   if (!currentUser) return;
   const cId = allStories[currentStoryKey].creatorId;
-  const userFollowRef = db.ref(`creators/${cId}/followers/${currentUser.uid}`);
-  userFollowRef.once('value', snap => {
-    if (snap.exists()) userFollowRef.remove();
-    else userFollowRef.set(true);
-  });
+  const ref = db.ref(`creators/${cId}/followers/${currentUser.uid}`);
+  ref.once('value', s => s.exists() ? ref.remove() : ref.set(true));
 }
 
 function toggleLike() {
   if (!currentUser) return;
-  const likeRef = db.ref(`stories/${currentStoryKey}/likes/${currentUser.uid}`);
-  likeRef.once('value', snap => {
-    if (snap.exists()) likeRef.remove();
-    else likeRef.set(true);
-  });
+  const ref = db.ref('stories/' + currentStoryKey + '/likes/' + currentUser.uid);
+  ref.once('value', function(s) { if (s.exists()) { ref.remove(); } else { ref.set(true); } });
 }
 
 function trackValidView(storyKey) {
   clearTimeout(viewTimer);
-  viewTimer = setTimeout(() => {
+  viewTimer = setTimeout(function() {
     if (!currentUser) return;
-    db.ref(`stories/${storyKey}/validViews/${currentUser.uid}`).set(true);
+    db.ref('stories/' + storyKey + '/validViews/' + currentUser.uid).set(true);
   }, 30000);
 }
 
 function syncRealtimeStats() {
   const s = allStories[currentStoryKey];
-
-  db.ref(`creators/${s.creatorId}/followers`).on('value', snap => {
-    document.getElementById('subCount').innerText = `${snap.numChildren()} Followers`;
+  db.ref('creators/' + s.creatorId + '/followers').on('value', function(snap) {
+    document.getElementById('subCount').innerText = snap.numChildren() + ' Followers';
     const isSub = currentUser && snap.hasChild(currentUser.uid);
-    const subBtn = document.getElementById('subBtn');
-    subBtn.classList.toggle('subscribed', !!isSub);
-    subBtn.innerText = isSub ? '✓ Following' : '🔔 Follow';
+    const btn = document.getElementById('subBtn');
+    btn.classList.toggle('following', !!isSub);
+    btn.innerText = isSub ? 'Following' : 'Follow';
   });
 
-  db.ref(`stories/${currentStoryKey}/validViews`).on('value', snap => {
-    document.getElementById('storyStats').innerText = `${snap.numChildren()} Valid Views • Twisty Originals`;
+  db.ref('stories/' + currentStoryKey + '/validViews').on('value', function(snap) {
+    document.getElementById('storyStats').innerText = snap.numChildren() + ' Views • Twisty Originals';
   });
 
-  db.ref(`stories/${currentStoryKey}/likes`).on('value', snap => {
+  db.ref('stories/' + currentStoryKey + '/likes').on('value', function(snap) {
     document.getElementById('likeCount').innerText = snap.numChildren();
     const isLiked = currentUser && snap.hasChild(currentUser.uid);
     document.getElementById('likeBtn').classList.toggle('liked', !!isLiked);
@@ -289,8 +442,7 @@ function loadStory(storyKey) {
   if (!allStories[storyKey]) storyKey = 'story1';
   currentStoryKey = storyKey;
   currentEpIdx = 0;
-  window.location.hash = storyKey;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  switchTab('Home');
 
   const s = allStories[storyKey];
   document.getElementById('mainStoryTitle').innerText = s.title;
@@ -299,19 +451,18 @@ function loadStory(storyKey) {
 
   renderEpisodes();
   selectEpisode(0);
-  renderFeeds();
+  renderShorts();
   syncRealtimeStats();
 }
 
 function renderEpisodes() {
   const grid = document.getElementById('epGrid');
   grid.innerHTML = '';
-  allStories[currentStoryKey].episodes.forEach((ep, idx) => {
+  allStories[currentStoryKey].episodes.forEach(function(ep, idx) {
     const btn = document.createElement('button');
-    btn.className = 'ep-btn' + (idx === currentEpIdx ? ' active' : '');
-    let tag = ep.adSeconds > 0 ? '📺 Ad + Play' : '▶️ Free';
-    btn.innerHTML = `Part ${ep.id}<span>${tag}</span>`;
-    btn.onclick = () => selectEpisode(idx);
+    btn.className = 'ep-pill' + (idx === currentEpIdx ? ' active' : '');
+    btn.innerText = 'Part ' + ep.id;
+    btn.onclick = function() { selectEpisode(idx); };
     grid.appendChild(btn);
   });
 }
@@ -322,7 +473,6 @@ function selectEpisode(idx) {
   clearInterval(adInterval);
 
   const ep = allStories[currentStoryKey].episodes[idx];
-  document.getElementById('epTitle').innerText = ep.title;
   document.getElementById('epSummary').innerText = ep.summary;
 
   if (ep.adSeconds > 0) showAdBreak(ep);
@@ -330,30 +480,29 @@ function selectEpisode(idx) {
 }
 
 function showAdBreak(ep) {
-  const playerBox = document.getElementById('playerBox');
-  let timeLeft = ep.adSeconds;
-  playerBox.innerHTML = `<div class="ad-overlay"><div class="ad-badge">Advertisement</div><div class="ad-content"><p style="font-weight:bold;color:#ffd166;margin-bottom:4px;">📢 Sponsored Ad Break</p><p style="font-size:12px;color:#bbb;">Aapka free episode load ho raha hai...</p></div><button class="skip-btn" id="skipBtn" disabled>Skip Ad in ${timeLeft}s</button></div>`;
+  const box = document.getElementById('playerBox');
+  let t = ep.adSeconds;
+  box.innerHTML = '<div class="ad-overlay"><div class="ad-tag">Sponsored Ad</div><div><h4 style="color:#111827;margin-bottom:4px;">Loading Free Episode...</h4><p style="font-size:12px;color:#6B7280;">Your video starts in a moment</p></div><button class="skip-btn" id="skipBtn" disabled>Skip in ' + t + 's</button></div>';
 
-  const skipBtn = document.getElementById('skipBtn');
-  adInterval = setInterval(() => {
-    timeLeft--;
-    if (timeLeft > 0) {
-      skipBtn.innerText = `Skip Ad in ${timeLeft}s`;
-    } else {
+  const btn = document.getElementById('skipBtn');
+  adInterval = setInterval(function() {
+    t--;
+    if (t > 0) btn.innerText = 'Skip in ' + t + 's';
+    else {
       clearInterval(adInterval);
-      skipBtn.disabled = false;
-      skipBtn.classList.add('ready');
-      skipBtn.innerText = "Skip Ad & Watch Now ⏭️";
-      skipBtn.onclick = () => playVideo(ep);
+      btn.disabled = false;
+      btn.classList.add('ready');
+      btn.innerText = 'Skip Ad ⏭️';
+      btn.onclick = function() { playVideo(ep); };
     }
   }, 1000);
 }
 
 function playVideo(ep) {
-  const ytBase = "https://www.youtube" + ".com/embed/";
+  const ytBase = 'https://www.youtube' + '.com/embed/';
   const ifr = document.createElement('iframe');
-  ifr.src = `${ytBase}${ep.ytId}?start=${ep.start}&end=${ep.end}&autoplay=1&rel=0`;
-  ifr.allow = "autoplay; encrypted-media";
+  ifr.src = ytBase + ep.ytId + '?start=' + ep.start + '&end=' + ep.end + '&autoplay=1&rel=0';
+  ifr.allow = 'autoplay; encrypted-media';
   ifr.allowFullscreen = true;
   const box = document.getElementById('playerBox');
   box.innerHTML = '';
@@ -363,41 +512,28 @@ function playVideo(ep) {
 
 function shareWhatsApp() {
   const s = allStories[currentStoryKey];
-  const text = `Dekho "${s.title}" sirf Twisty par bilkul free: ${window.location.href}`;
-  const waBase = "https://wa" + ".me/?text=";
+  const text = 'Watch "' + s.title + '" on Twisty: ' + window.location.href;
+  const waBase = 'https://wa' + '.me/?text=';
   window.open(waBase + encodeURIComponent(text), '_blank');
 }
 
-function renderFeeds() {
-  const longFeed = document.getElementById('longStoriesFeed');
-  const shortFeed = document.getElementById('shortStoriesFeed');
-  longFeed.innerHTML = '';
-  shortFeed.innerHTML = '';
+function renderShorts() {
+  const feed = document.getElementById('shortsFeed');
+  feed.innerHTML = '';
+  const imgBase = 'https://img.youtube' + '.com/vi/';
 
-  const imgBase = "https://img.youtube" + ".com/vi/";
-
-  Object.keys(allStories).forEach(key => {
+  Object.keys(allStories).forEach(function(key) {
     const s = allStories[key];
     const thumbUrl = imgBase + s.ytThumb + '/hqdefault.jpg';
-
-    if (s.type === 'long') {
-      const card = document.createElement('div');
-      card.className = 'long-card';
-      card.onclick = () => loadStory(key);
-      card.innerHTML = `<div class="long-thumb"><img src="${thumbUrl}" alt=""></div><div class="long-meta"><h3>${s.title}</h3><p>${s.subtitle} • ${s.creatorName}</p></div>`;
-      longFeed.appendChild(card);
-    } else {
-      const card = document.createElement('div');
-      card.className = 'short-card';
-      card.onclick = () => loadStory(key);
-      card.innerHTML = `<div class="short-thumb"><span class="short-tag">SHORT</span><img src="${thumbUrl}" alt=""></div><div class="short-meta"><h3>${s.title}</h3><p>${s.creatorName}</p></div>`;
-      shortFeed.appendChild(card);
-    }
+    const card = document.createElement('div');
+    card.className = 'reel-card';
+    card.onclick = function() { loadStory(key); };
+    card.innerHTML = '<div class="reel-thumb"><img src="' + thumbUrl + '" alt=""><span class="reel-views">▶ Watch</span></div><div class="reel-info"><h4>' + s.title + '</h4><p>' + s.creatorName + '</p></div>';
+    feed.appendChild(card);
   });
 }
 
-const initialHash = window.location.hash.replace('#', '');
-loadStory(initialHash || 'story1');
+loadStory('story1');
 </script>
 </body>
 </html>
