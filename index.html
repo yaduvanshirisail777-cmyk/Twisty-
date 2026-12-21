@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twisty - Founded by Mr. Risail Yadav</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+  body { background: #0b0b10; color: #fff; padding-bottom: 50px; line-height: 1.55; }
+  .container { max-width: 520px; margin: 0 auto; padding: 14px; }
+
+  .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px; margin-bottom: 8px; }
+  .top-bar h2 { font-size: 22px; color: #ff3b5c; font-weight: 800; letter-spacing: 0.5px; }
+  .brand-badge { background: #261620; border: 1px solid #ff3b5c; color: #ffd166; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
+
+  .hero-card { background: linear-gradient(145deg, #161622, #24141d); border: 1px solid #ff3b5c; border-radius: 16px; padding: 18px; box-shadow: 0 8px 28px rgba(255, 59, 92, 0.15); }
+  .founder-header { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .founder-dp-box { text-align: center; flex-shrink: 0; }
+  .founder-img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 2.5px solid #ffd166; display: block; background: #181824; }
+  .founder-name { font-size: 13px; font-weight: 800; color: #ffd166; margin-top: 6px; letter-spacing: 0.4px; }
+  
+  .founder-title-area h1 { font-size: 18px; color: #fff; margin-bottom: 3px; }
+  .founder-title-area .role { font-size: 12px; color: #ff3b5c; font-weight: 700; }
+  .hero-desc { font-size: 13px; color: #d4d4e0; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; }
+
+  .info-card { background: #14141d; border: 1px solid #242432; border-radius: 14px; padding: 16px; margin-top: 14px; }
+  .info-card h2 { font-size: 16px; color: #ff3b5c; margin-bottom: 10px; }
+  .info-card p, .info-card li { font-size: 12.5px; color: #c5c5d2; margin-bottom: 7px; }
+  .info-card ul { padding-left: 18px; }
+
+  .rate-box { background: #1c1c28; border-left: 4px solid #4ade80; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .rate-box span { font-size: 12.5px; color: #eee; }
+  .rate-box b { font-size: 13.5px; color: #4ade80; }
+
+  .terms-scroll { max-height: 200px; overflow-y: auto; background: #0e0e14; border: 1px solid #2a2a38; padding: 12px; border-radius: 8px; font-size: 12px; color: #aaa; }
+  .terms-scroll p { margin-bottom: 8px; }
+
+  .auth-section { background: #161622; border: 1px solid #353548; border-radius: 16px; padding: 18px 16px; margin-top: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+  .auth-tabs { display: flex; gap: 8px; margin-bottom: 14px; background: #0e0e14; padding: 5px; border-radius: 10px; }
+  .auth-tab { flex: 1; padding: 9px; border: none; border-radius: 8px; background: transparent; color: #999; font-weight: bold; font-size: 13.5px; cursor: pointer; }
+  .auth-tab.active { background: #ff3b5c; color: #fff; }
+
+  .input-group { margin-bottom: 11px; }
+  .input-group label { display: block; font-size: 12px; color: #bbb; margin-bottom: 4px; }
+  .input-group input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #323244; background: #0d0d13; color: #fff; font-size: 14px; }
+  .input-group input:focus { outline: none; border-color: #ff3b5c; }
+
+  .submit-btn { width: 100%; background: linear-gradient(135deg, #ff3b5c, #ff754b); color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 14.5px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+  .forgot-link { display: block; text-align: right; font-size: 12px; color: #ffd166; margin-top: 8px; cursor: pointer; text-decoration: underline; }
+  
+  .status-msg { margin-top: 10px; font-size: 12.5px; text-align: center; color: #ffd166; font-weight: 600; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="top-bar">
+    <h2>🎬 Twisty</h2>
+    <span class="brand-badge">OFFICIAL PLATFORM</span>
+  </div>
+
+  <div class="hero-card">
+    <div class="founder-header">
+      <div class="founder-dp-box">
+        <img src="risail.jpg" alt="MR. RISAIL YADAV" class="founder-img">
+        <div class="founder-name">MR. RISAIL YADAV</div>
+      </div>
+      <div class="founder-title-area">
+        <h1>Welcome to Twisty</h1>
+        <div class="role">Founder & CEO — Twisty Entertainment</div>
+        <p style="font-size: 12px; color: #aaa; margin-top: 4px;">India's Free Micro-Drama & Creator Earning Platform</p>
+      </div>
+    </div>
+    <p class="hero-desc">"Twisty ka maksad har naye creator aur audience ko ek aisa free platform dena hai jahan bina kisi investment ke log apni kahaniyan duniya ko dikha sakein aur pehle din se apni mehnat ki kamai kar sakein."</p>
+  </div>
+
+  <div class="info-card">
+    <h2>💰 Creator Earning & Withdrawal Rules</h2>
+    <div class="rate-box">
+      <span>🎬 Long Drama (20–30 Min Video)</span>
+      <b>₹50 / 1,000 Views</b>
+    </div>
+    <div class="rate-box">
+      <span>⚡ Short Drama (2–3 Min Video)</span>
+      <b>₹25 / 1,000 Views</b>
+    </div>
+    <div class="rate-box">
+      <span>🏦 Minimum UPI Withdrawal Limit</span>
+      <b>₹500 Only</b>
+    </div>
+    <ul>
+      <li><b>Zero Subscriber Limit:</b> 1,000 subscribers ya 4,000 ghante watch-time ki koi shart nahi hai—pehle 1,000 valid views se kamai shuru!</li>
+      <li><b>Automatic Wallet & Followers:</b> Real views badhne par aapke account wallet mein paise aur followers apne aap badhte jayenge.</li>
+      <li><b>Fast UPI Withdrawal:</b> Wallet mein <b>₹500</b> pure hote hi aap withdraw request daal kar seedha apne verified UPI ID par paisa le sakte hain.</li>
+    </ul>
+  </div>
+
+  <div class="info-card">
+    <h2>📜 Terms, Conditions & Privacy Policy</h2>
+    <div class="terms-scroll">
+      <p><b>1. Original & Copyright-Free Content:</b> Creator dwara upload ki gayi video kisi bhi TV serial, movie, ya doosre creator ki copy (piracy) nahi honi chahiye. Ashleel ya galat content upload karne par account turant ban kar diya jayega.</p>
+      <p><b>2. Anti-Fraud & Valid Views Policy:</b> Ek account ya device se kam se kam 30 second video dekhne par sirf 1 valid view count hoga. Khud ke video ko baar-baar refresh karne ya fake bots use karne par account permanently suspend kar diya jayega.</p>
+      <p><b>3. 1 Account = 1 Follow Rule:</b> Har user ka mobile number aur username unique hoga. Ek account se ek creator ko sirf ek baar follow kiya ja sakta hai.</p>
+      <p><b>4. Payout Rules:</b> ₹500 minimum withdrawal limit puri hone par verification ke baad 24–72 ghante mein creator ke registered UPI ID par payment bhej di jayegi.</p>
+      <p><b>5. Privacy Policy & Disclaimer:</b> Aapka mobile number, email ID, aur password encrypted aur surakshit hai. Twisty (Founder: Mr. Risail Yadav) ke paas policy update karne ya fraud accounts suspend karne ka poora adhikar surakshit hai.</p>
+    </div>
+  </div>
+
+  <div class="auth-section" id="authBox">
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Purana Account (Login)</button>
+      <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Naya Account (Sign Up)</button>
+    </div>
+
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="input-group">
+        <label>Username (@username) ya 10-Digit Mobile Number</label>
+        <input type="text" id="loginIdentifier" placeholder="jaise: rahul123 ya 9876543210" required>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Apna password dalein" required>
+      </div>
+      <button type="submit" class="submit-btn">Login Karein 🚀</button>
+      <span class="forgot-link" onclick="switchAuthTab('forgot')">Password bhul gaye? (Forgot Password)</span>
+    </form>
+
+    <form id="signupForm" class="hidden" onsubmit="handleSignup(event)">
+      <div class="input-group">
+        <label>Aapka Poora Naam</label>
+        <input type="text" id="regName" placeholder="jaise: Amit Kumar" required>
+      </div>
+      <div class="input-group">
+        <label>Unique Username (Chhote aksharon mein)</label>
+        <input type="text" id="regUsername" placeholder="jaise: amit_king" required>
+      </div>
+      <div class="input-group">
+        <label>10-Digit Mobile Number</label>
+        <input type="tel" id="regPhone" placeholder="9876543210" maxlength="10" required>
+      </div>
+      <div class="input-group">
+        <label>Email ID (Password reset link bhejne ke liye)</label>
+        <input type="email" id="regEmail" placeholder="amit@gmail.com" required>
+      </div>
+      <div class="input-group">
+        <label>Naya Password Banayein (Kam se kam 6 akshar)</label>
+        <input type="password" id="regPass" placeholder="******" minlength="6" required>
+      </div>
+      <button type="submit" class="submit-btn">Account Banayein & Shuru Karein ✅</button>
+    </form>
+
+    <form id="forgotForm" class="hidden" onsubmit="handleForgotPassword(event)">
+      <p style="font-size: 12.5px; color: #ccc; margin-bottom: 12px;">Apna registered <b>Email ID</b> dalein—hum us par naya password set karne ka link bhejenge:</p>
+      <div class="input-group">
+        <label>Registered Email ID</label>
+        <input type="email" id="resetEmail" placeholder="apnaemail@gmail.com" required>
+      </div>
+      <button type="submit" class="submit-btn">Reset Link Bhejein 📧</button>
+      <span class="forgot-link" onclick="switchAuthTab('login')">← Wapas Login par jayein</span>
+    </form>
+
+    <div class="status-msg" id="statusMsg"></div>
+  </div>
+</div>
+
+<script>
+const cdn = "https://www.gstatic" + ".com/firebasejs/9.23.0/firebase-";
+["app", "auth", "database"].forEach(m => {
+  document.write('<scr' + 'ipt src="' + cdn + m + '-compat.js"></scr' + 'ipt>');
+});
+</script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBbDt9QCpKMhjwkOaPyE8xpsYn-9aNd1Z8",
+  authDomain: "twisty-df3f3" + ".firebaseapp.com",
+  databaseURL: "https://twisty-df3f3-default-rtdb" + ".firebaseio.com",
+  projectId: "twisty-df3f3",
+  storageBucket: "twisty-df3f3.firebasestorage.app",
+  messagingSenderId: "165242005595",
+  appId: "1:165242005595:web:7cd0614ff30beeb713377e"
+};
+
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
+
+auth.onAuthStateChanged(user => {
+  if (user) {
+    window.location.replace("home.html");
+  }
+});
+
+function switchAuthTab(tab) {
+  document.getElementById('statusMsg').innerText = '';
+  document.getElementById('loginForm').classList.add('hidden');
+  document.getElementById('signupForm').classList.add('hidden');
+  document.getElementById('forgotForm').classList.add('hidden');
+  document.getElementById('tabLogin').classList.remove('active');
+  document.getElementById('tabSignup').classList.remove('active');
+
+  if (tab === 'login') {
+    document.getElementById('loginForm').classList.remove('hidden');
+    document.getElementById('tabLogin').classList.add('active');
+  } else if (tab === 'signup') {
+    document.getElementById('signupForm').classList.remove('hidden');
+    document.getElementById('tabSignup').classList.add('active');
+  } else if (tab === 'forgot') {
+    document.getElementById('forgotForm').classList.remove('hidden');
+  }
+}
+
+async function handleSignup(e) {
+  e.preventDefault();
+  const name = document.getElementById('regName').value.trim();
+  const username = document.getElementById('regUsername').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+  const phone = document.getElementById('regPhone').value.trim();
+  const email = document.getElementById('regEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('regPass').value;
+
+  if (!/^[6-9]\d{9}$/.test(phone)) { showMsg("Sahi 10-digit Indian mobile number dalein!"); return; }
+  if (username.length < 3) { showMsg("Username kam se kam 3 akshar ka rakhein!"); return; }
+
+  showMsg("Checking username & mobile...");
+
+  const uSnap = await db.ref(`lookup/usernames/${username}`).once('value');
+  if (uSnap.exists()) { showMsg("Yeh @username pehle se liya ja chuka hai! Doosra chunein."); return; }
+
+  const pSnap = await db.ref(`lookup/phones/${phone}`).once('value');
+  if (pSnap.exists()) { showMsg("Yeh mobile number pehle se registered hai! Login karein."); return; }
+
+  try {
+    const cred = await auth.createUserWithEmailAndPassword(email, pass);
+    const uid = cred.user.uid;
+
+    await db.ref(`users/${uid}`).set({ name, username, phone, email, wallet: 0, followers: 0 });
+    await db.ref(`lookup/usernames/${username}`).set(email);
+    await db.ref(`lookup/phones/${phone}`).set(email);
+
+    showMsg("Account ban gaya! Twisty Dashboard khul raha hai...");
+    setTimeout(() => { window.location.replace("home.html"); }, 1000);
+  } catch (err) {
+    showMsg("Error: " + err.message);
+  }
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const identifier = document.getElementById('loginIdentifier').value.trim().toLowerCase().replace('@', '');
+  const pass = document.getElementById('loginPass').value;
+
+  showMsg("Verifying account...");
+
+  try {
+    let userEmail = identifier;
+    if (/^\d{10}$/.test(identifier)) {
+      const snap = await db.ref(`lookup/phones/${identifier}`).once('value');
+      if (!snap.exists()) { showMsg("Is mobile number se koi account nahi mila!"); return; }
+      userEmail = snap.val();
+    } else if (!identifier.includes('@')) {
+      const snap = await db.ref(`lookup/usernames/${identifier}`).once('value');
+      if (!snap.exists()) { showMsg("Yeh @username nahi mila! Sahi username dalein."); return; }
+      userEmail = snap.val();
+    }
+
+    await auth.signInWithEmailAndPassword(userEmail, pass);
+    showMsg("Login Safal! Twisty Dashboard khul raha hai...");
+    setTimeout(() => { window.location.replace("home.html"); }, 800);
+  } catch (err) {
+    showMsg("Galat password ya details! Dobara check karein.");
+  }
+}
+
+async function handleForgotPassword(e) {
+  e.preventDefault();
+  const email = document.getElementById('resetEmail').value.trim();
+  showMsg("Reset link bheja ja raha hai...");
+
+  try {
+    await auth.sendPasswordResetEmail(email);
+    showMsg("✅ Password reset link aapki Email par bhej diya gaya hai! Inbox/Spam check karein.");
+  } catch (err) {
+    showMsg("Error: Yeh email registered nahi hai.");
+  }
+}
+
+function showMsg(txt) {
+  document.getElementById('statusMsg').innerText = txt;
+}
+</script>
+</body>
+</html>
