@@ -3,254 +3,369 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Twisty - Watch, Create & Connect</title>
+<title>Twisty</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-  body { background: #F8F9FA; color: #111827; padding-bottom: 75px; }
+  body { background: #FFFFFF; color: #0F0F0F; padding-bottom: 65px; }
 
-  /* Clean Red & White Top Header */
-  header { background: #FFFFFF; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E5E7EB; position: sticky; top: 0; z-index: 100; }
-  .brand { display: flex; align-items: center; gap: 8px; }
-  .brand img { width: 28px; height: 28px; border-radius: 6px; }
-  .brand h1 { font-size: 20px; color: #E11D48; font-weight: 800; letter-spacing: -0.5px; }
+  /* YouTube Style Top Header */
+  header { background: #FFFFFF; padding: 10px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #E5E7EB; position: sticky; top: 0; z-index: 100; }
+  .brand { display: flex; align-items: center; gap: 6px; flex-shrink: 0; cursor: pointer; }
+  .brand img { width: 26px; height: 26px; border-radius: 6px; }
+  .brand h1 { font-size: 18px; color: #E11D48; font-weight: 800; letter-spacing: -0.5px; }
   
-  .header-right { display: flex; gap: 8px; align-items: center; }
-  .lang-select { background: #F3F4F6; border: 1px solid #D1D5DB; color: #111827; padding: 5px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
-  .upload-pill { background: #E11D48; color: #FFFFFF; text-decoration: none; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .search-wrap { flex: 1; display: flex; align-items: center; background: #F3F4F6; border-radius: 20px; padding: 5px 10px; border: 1px solid #E5E7EB; }
+  .search-wrap input { width: 100%; border: none; background: transparent; font-size: 12.5px; color: #111827; outline: none; }
+  
+  .icon-btn { background: none; border: none; font-size: 18px; cursor: pointer; position: relative; padding: 4px; flex-shrink: 0; }
+  .notif-dot { position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; background: #E11D48; border-radius: 50%; }
+  .lang-mini { background: #F3F4F6; border: none; font-size: 11px; font-weight: 700; padding: 4px 6px; border-radius: 6px; color: #374151; }
 
   .container { max-width: 500px; margin: 0 auto; }
 
-  /* Instagram Style Stories / Status Row */
-  .stories-bar { display: flex; gap: 14px; overflow-x: auto; padding: 14px 16px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB; scrollbar-width: none; }
+  /* Stories Row */
+  .stories-bar { display: flex; gap: 12px; overflow-x: auto; padding: 10px 12px; border-bottom: 1px solid #F3F4F6; scrollbar-width: none; }
   .stories-bar::-webkit-scrollbar { display: none; }
   .story-item { text-align: center; flex-shrink: 0; cursor: pointer; }
-  .story-ring { width: 62px; height: 62px; border-radius: 50%; padding: 2.5px; background: linear-gradient(45deg, #E11D48, #FB7185); margin: 0 auto 4px; }
-  .story-ring.add-story { background: #E5E7EB; }
-  .story-ring img, .story-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #FFFFFF; background: #FFF1F2; color: #E11D48; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
-  .story-item span { font-size: 11px; color: #374151; font-weight: 500; display: block; max-width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .story-ring { width: 56px; height: 56px; border-radius: 50%; padding: 2px; background: linear-gradient(45deg, #E11D48, #FB7185); margin: 0 auto 3px; }
+  .story-ring.add { background: #E5E7EB; }
+  .story-ring img, .s-av { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #FFF; background: #FFF1F2; color: #E11D48; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
+  .story-item span { font-size: 10.5px; color: #374151; display: block; max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  /* Video Feed Card (YouTube + Insta Clean Style) */
-  .feed-card { background: #FFFFFF; margin-top: 10px; border-top: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB; padding-bottom: 14px; }
-  .card-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
-  .c-info { display: flex; align-items: center; gap: 10px; }
-  .c-avatar { width: 36px; height: 36px; border-radius: 50%; background: #FFE4E6; color: #E11D48; display: flex; align-items: center; justify-content: center; font-weight: 700; }
-  .c-info h4 { font-size: 14px; color: #111827; }
-  .c-info p { font-size: 11px; color: #6B7280; }
-  .follow-btn { background: #E11D48; color: #FFFFFF; border: none; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .follow-btn.following { background: #F3F4F6; color: #374151; border: 1px solid #D1D5DB; }
-
+  /* YouTube Style Main Player & Long Feed */
   .player-box { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; }
   iframe { width: 100%; height: 100%; border: none; }
+  .ad-overlay { position: absolute; inset: 0; background: #FFF; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 14px; text-align: center; }
+  .ad-tag { align-self: flex-start; background: #FEF2F2; color: #E11D48; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+  .skip-btn { align-self: flex-end; background: #E5E7EB; color: #6B7280; border: none; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+  .skip-btn.ready { background: #E11D48; color: #FFF; cursor: pointer; }
 
-  /* Clean White Ad Overlay */
-  .ad-overlay { position: absolute; inset: 0; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 16px; text-align: center; }
-  .ad-tag { align-self: flex-start; background: #FEF2F2; color: #E11D48; border: 1px solid #FECDD3; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
-  .skip-btn { align-self: flex-end; background: #E5E7EB; color: #6B7280; border: none; padding: 8px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: not-allowed; }
-  .skip-btn.ready { background: #E11D48; color: #FFFFFF; cursor: pointer; }
+  .yt-meta { padding: 12px; border-bottom: 1px solid #F3F4F6; }
+  .yt-meta h2 { font-size: 16px; color: #0F0F0F; margin-bottom: 4px; }
+  .yt-sub { font-size: 12px; color: #606060; margin-bottom: 10px; }
+  
+  .yt-channel-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .yt-ch-left { display: flex; align-items: center; gap: 10px; }
+  .ch-av { width: 36px; height: 36px; border-radius: 50%; background: #E11D48; color: #FFF; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .follow-btn { background: #0F0F0F; color: #FFF; border: none; padding: 7px 14px; border-radius: 18px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .follow-btn.following { background: #F3F4F6; color: #0F0F0F; }
 
-  .video-meta { padding: 12px 14px 0; }
-  .video-meta h3 { font-size: 16px; color: #111827; margin-bottom: 4px; }
-  .video-meta .stats { font-size: 12px; color: #6B7280; margin-bottom: 10px; }
-
-  .ep-pills { display: flex; gap: 8px; margin-bottom: 10px; }
-  .ep-pill { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #E5E7EB; background: #F9FAFB; font-size: 12px; font-weight: 600; color: #374151; cursor: pointer; text-align: center; }
+  .ep-row { display: flex; gap: 6px; margin-bottom: 10px; }
+  .ep-pill { flex: 1; padding: 7px; border-radius: 8px; border: 1px solid #E5E7EB; background: #F9FAFB; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; }
   .ep-pill.active { background: #FFF1F2; border-color: #E11D48; color: #E11D48; }
 
-  .social-actions { display: flex; gap: 10px; border-top: 1px solid #F3F4F6; padding-top: 10px; }
-  .s-btn { flex: 1; background: #F9FAFB; border: 1px solid #E5E7EB; padding: 8px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: #374151; cursor: pointer; text-align: center; }
-  .s-btn.liked { color: #E11D48; background: #FFF1F2; border-color: #FECDD3; }
+  .yt-actions { display: flex; gap: 8px; }
+  .chip-btn { background: #F3F4F6; border: none; padding: 7px 14px; border-radius: 18px; font-size: 12px; font-weight: 600; color: #0F0F0F; cursor: pointer; }
+  .chip-btn.liked { background: #FFF1F2; color: #E11D48; }
 
-  /* Shorts / Reels Section */
-  .shorts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px; }
-  .reel-card { background: #FFFFFF; border-radius: 12px; overflow: hidden; border: 1px solid #E5E7EB; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-  .reel-thumb { width: 100%; aspect-ratio: 9/14; background: #111; position: relative; }
-  .reel-thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .reel-views { position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.7); color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; }
-  .reel-info { padding: 8px 10px; }
-  .reel-info h4 { font-size: 13px; color: #111827; margin-bottom: 2px; }
-  .reel-info p { font-size: 11px; color: #6B7280; }
+  /* YouTube Long Video List + Shorts Shelf */
+  .sec-head { padding: 12px 12px 6px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .yt-long-card { padding: 8px 12px; display: flex; gap: 10px; cursor: pointer; }
+  .yt-thumb { width: 135px; height: 76px; border-radius: 8px; background: #111; flex-shrink: 0; overflow: hidden; }
+  .yt-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .yt-info h4 { font-size: 13.5px; color: #0F0F0F; margin-bottom: 3px; line-height: 1.3; }
+  .yt-info p { font-size: 11.5px; color: #606060; }
 
-  /* Messages Section */
-  .msg-box { background: #FFFFFF; margin: 12px; border-radius: 12px; border: 1px solid #E5E7EB; padding: 14px; }
-  .msg-list { max-height: 260px; overflow-y: auto; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
-  .msg-bubble { background: #F3F4F6; padding: 8px 12px; border-radius: 10px; font-size: 13px; }
-  .msg-bubble b { color: #E11D48; font-size: 11.5px; display: block; }
-  .msg-input-row { display: flex; gap: 8px; }
-  .msg-input-row input { flex: 1; padding: 10px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 13px; }
-  .msg-input-row button { background: #E11D48; color: #fff; border: none; padding: 0 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+  .shorts-shelf { display: flex; gap: 10px; overflow-x: auto; padding: 6px 12px 14px; scrollbar-width: none; }
+  .shorts-shelf::-webkit-scrollbar { display: none; }
+  .short-tile { width: 130px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #000; position: relative; aspect-ratio: 9/15; cursor: pointer; }
+  .short-tile img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+  .short-tile-title { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 8px 8px; background: linear-gradient(transparent, rgba(0,0,0,0.85)); color: #FFF; font-size: 11.5px; font-weight: 600; }
 
-  /* Profile & Creator Studio (Videos, Views, Dollars $) */
-  .profile-card { background: #FFFFFF; margin: 12px; border-radius: 14px; border: 1px solid #E5E7EB; padding: 20px 16px; text-align: center; }
-  .p-avatar { width: 76px; height: 76px; border-radius: 50%; background: #E11D48; color: #fff; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
-  .p-name { font-size: 18px; font-weight: 700; color: #111827; }
-  .p-user { font-size: 13px; color: #6B7280; margin-bottom: 16px; }
+  /* Shorts Grid Tab */
+  .shorts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px; }
+  .reel-card { border-radius: 10px; overflow: hidden; background: #000; position: relative; aspect-ratio: 9/15; cursor: pointer; }
+  .reel-card img { width: 100%; height: 100%; object-fit: cover; }
+  .reel-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 10px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.85)); color: #FFF; }
+  .reel-overlay h4 { font-size: 13px; }
+  .reel-overlay p { font-size: 11px; color: #D1D5DB; }
 
-  .studio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-  .stat-tile { background: #F9FAFB; border: 1px solid #E5E7EB; padding: 12px 6px; border-radius: 10px; }
-  .stat-tile b { display: block; font-size: 17px; color: #E11D48; margin-bottom: 2px; }
-  .stat-tile span { font-size: 11px; color: #6B7280; font-weight: 600; }
+  /* Messages Tab */
+  .msg-wrap { padding: 12px; }
+  .msg-list { max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .msg-bubble { background: #F3F4F6; padding: 9px 12px; border-radius: 12px; font-size: 13px; }
+  .msg-bubble b { color: #E11D48; font-size: 11.5px; display: block; margin-bottom: 2px; }
+  .msg-row { display: flex; gap: 8px; }
+  .msg-row input { flex: 1; padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 20px; font-size: 13px; outline: none; }
+  .msg-row button { background: #E11D48; color: #FFF; border: none; padding: 0 18px; border-radius: 20px; font-weight: 600; cursor: pointer; }
 
-  .withdraw-btn { width: 100%; background: #E11D48; color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 8px; }
-  .logout-btn { width: 100%; background: #F3F4F6; color: #374151; border: 1px solid #D1D5DB; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  /* PURE INSTAGRAM PROFILE */
+  .insta-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #F3F4F6; }
+  .insta-top h3 { font-size: 16px; font-weight: 700; }
+  .insta-menu-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: #0F0F0F; }
 
-  /* Bottom 4-Tab Navigation Bar */
-  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #FFFFFF; border-top: 1px solid #E5E7EB; display: flex; justify-content: space-around; padding: 8px 0; z-index: 150; }
-  .nav-btn { background: none; border: none; color: #6B7280; font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+  .insta-header { display: flex; align-items: center; justify-content: space-between; padding: 16px; }
+  .insta-dp { width: 78px; height: 78px; border-radius: 50%; background: #E11D48; color: #FFF; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid #E11D48; cursor: pointer; flex-shrink: 0; }
+  .insta-dp img { width: 100%; height: 100%; object-fit: cover; }
+  .insta-stats { display: flex; flex: 1; justify-content: space-around; text-align: center; margin-left: 12px; }
+  .insta-stats div b { display: block; font-size: 16px; color: #0F0F0F; }
+  .insta-stats div span { font-size: 12px; color: #606060; }
+
+  .insta-bio-sec { padding: 0 16px 14px; }
+  .insta-bio-sec h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .insta-bio-sec p { font-size: 13px; color: #262626; margin-bottom: 10px; }
+  .insta-btns { display: flex; gap: 8px; }
+  .insta-btn { flex: 1; background: #F3F4F6; border: none; padding: 7px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: #0F0F0F; cursor: pointer; }
+
+  .insta-tabs { display: flex; border-top: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB; }
+  .i-tab { flex: 1; padding: 10px; text-align: center; font-size: 13px; font-weight: 600; color: #606060; cursor: pointer; border-bottom: 2px solid transparent; }
+  .i-tab.active { color: #0F0F0F; border-bottom-color: #0F0F0F; }
+  .insta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding-top: 2px; }
+  .grid-item { aspect-ratio: 1/1; background: #F3F4F6; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #606060; text-align: center; padding: 4px; overflow: hidden; }
+  .grid-item img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Slide-up Drawer Menu (Three Lines ☰) */
+  .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 250; display: flex; align-items: flex-end; }
+  .drawer-box { background: #FFF; width: 100%; max-width: 500px; margin: 0 auto; border-radius: 18px 18px 0 0; padding: 18px 16px 28px; }
+  .drawer-handle { width: 40px; height: 4px; background: #D1D5DB; border-radius: 4px; margin: 0 auto 14px; }
+  .drawer-item { display: flex; align-items: center; gap: 12px; padding: 13px 8px; border-bottom: 1px solid #F3F4F6; font-size: 14.5px; font-weight: 600; color: #111827; cursor: pointer; }
+  .drawer-item:last-child { border-bottom: none; }
+
+  /* Modals */
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal-box { background: #FFF; border-radius: 16px; padding: 20px; width: 100%; max-width: 380px; }
+  .modal-box h3 { font-size: 17px; margin-bottom: 10px; }
+  .modal-box input, .modal-box select { width: 100%; padding: 10px; border: 1px solid #D1D5DB; border-radius: 8px; margin-bottom: 10px; font-size: 13.5px; }
+  .primary-btn { width: 100%; background: #E11D48; color: #FFF; border: none; padding: 11px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 8px; }
+  .sec-btn { width: 100%; background: #F3F4F6; color: #374151; border: none; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .prog-bar { width: 100%; height: 7px; background: #F3F4F6; border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+  .prog-fill { height: 100%; width: 0%; background: #E11D48; }
+
+  /* Bottom Navigation */
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #FFF; border-top: 1px solid #E5E7EB; display: flex; justify-content: space-around; padding: 8px 0; z-index: 150; }
+  .nav-btn { background: none; border: none; color: #606060; font-size: 10.5px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
   .nav-btn span.ico { font-size: 20px; }
   .nav-btn.active { color: #E11D48; }
 
-  .hidden { display: none; }
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">
+  <div class="brand" onclick="switchTab('Home')">
     <img src="icon.png" alt="Twisty">
     <h1>Twisty</h1>
   </div>
-  <div class="header-right">
-    <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)">
-      <option value="en">🌐 English</option>
-      <option value="hi">🌐 हिंदी</option>
-      <option value="hinglish">🌐 Hinglish</option>
-    </select>
-    <a href="#" id="topUploadBtn" target="_blank" class="upload-pill">+ Upload</a>
+  <div class="search-wrap">
+    <span style="font-size:13px; margin-right:6px;">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search videos, creators..." onkeyup="filterVideos(this.value)">
   </div>
+  <button class="icon-btn" onclick="openSubModal('notifModal')">🔔<span class="notif-dot"></span></button>
+  <select class="lang-mini" onchange="changeLanguage(this.value)">
+    <option value="en">EN</option>
+    <option value="hi">HI</option>
+  </select>
 </header>
 
 <div class="container">
 
-  <!-- TAB 1: HOME (STORIES + FOLLOWING FEED) -->
+  <!-- TAB 1: YOUTUBE-STYLE HOME -->
   <div id="tabHome">
-    <!-- Your Status & Following Stories -->
     <div class="stories-bar">
       <div class="story-item" onclick="postStatus()">
-        <div class="story-ring add-story"><div class="story-avatar">+</div></div>
-        <span id="txtYourStatus">Your Status</span>
+        <div class="story-ring add"><div class="s-av">+</div></div>
+        <span id="txtStatus">Your Status</span>
       </div>
-      <div class="story-item" onclick="alert('MR. RISAIL YADAV: Welcome to Twisty! New episodes daily.')">
-        <div class="story-ring"><img src="risail.jpg" alt="Founder"></div>
+      <div class="story-item" onclick="alert('MR. RISAIL YADAV: Welcome to Twisty! Watch & Create freely.')">
+        <div class="story-ring"><img src="risail.jpg" alt="Risail"></div>
         <span>Risail Yadav</span>
       </div>
       <div class="story-item" onclick="loadStory('story1')">
-        <div class="story-ring"><div class="story-avatar">R</div></div>
+        <div class="story-ring"><div class="s-av">R</div></div>
         <span>Rahul Verma</span>
       </div>
       <div class="story-item" onclick="loadStory('short1')">
-        <div class="story-ring"><div class="story-avatar">A</div></div>
+        <div class="story-ring"><div class="s-av">A</div></div>
         <span>Ankit Stories</span>
       </div>
     </div>
 
-    <!-- Main Video Card -->
-    <div class="feed-card">
-      <div class="card-header">
-        <div class="c-info">
-          <div class="c-avatar" id="creatorAvatar">R</div>
+    <div class="player-box" id="playerBox"></div>
+
+    <div class="yt-meta">
+      <h2 id="mainStoryTitle">Story Title</h2>
+      <div class="yt-sub" id="storyStats">0 Views • Twisty</div>
+
+      <div class="yt-channel-row">
+        <div class="yt-ch-left">
+          <div class="ch-av" id="creatorAvatar">R</div>
           <div>
-            <h4 id="creatorName">Rahul Verma</h4>
-            <p id="subCount">0 Followers</p>
+            <h4 style="font-size:14px;" id="creatorName">Rahul Verma</h4>
+            <span style="font-size:11.5px; color:#606060;" id="subCount">0 Followers</span>
           </div>
         </div>
         <button class="follow-btn" id="subBtn" onclick="toggleSubscribe()">Follow</button>
       </div>
 
-      <div class="player-box" id="playerBox"></div>
+      <div class="ep-row" id="epGrid"></div>
+      <p id="epSummary" style="font-size:12.5px; color:#606060; margin-bottom:10px;"></p>
 
-      <div class="video-meta">
-        <h3 id="mainStoryTitle">Story Title</h3>
-        <div class="stats" id="storyStats">0 Views • Twisty Originals</div>
-        <div class="ep-pills" id="epGrid"></div>
-        <p id="epSummary" style="font-size:12.5px; color:#4B5563; margin-bottom:12px;">Summary...</p>
-
-        <div class="social-actions">
-          <button class="s-btn" id="likeBtn" onclick="toggleLike()">👍 Like (<span id="likeCount">0</span>)</button>
-          <button class="s-btn" onclick="shareWhatsApp()">↗️ Share</button>
-        </div>
+      <div class="yt-actions">
+        <button class="chip-btn" id="likeBtn" onclick="toggleLike()">👍 <span id="likeCount">0</span></button>
+        <button class="chip-btn" onclick="shareWhatsApp()">↗️ Share</button>
+        <button class="chip-btn" onclick="openSubModal('uploadModal')">+ Upload</button>
       </div>
     </div>
+
+    <div class="sec-head">📺 Recommended Videos</div>
+    <div id="ytLongList"></div>
+
+    <div class="sec-head">⚡ Shorts</div>
+    <div class="shorts-shelf" id="ytShortsShelf"></div>
   </div>
 
-  <!-- TAB 2: SHORTS & REELS -->
+  <!-- TAB 2: SHORTS -->
   <div id="tabShorts" class="hidden">
-    <h3 style="padding:14px 14px 4px; font-size:16px; color:#111827;">🎬 Trending Shorts & Reels</h3>
+    <div class="sec-head">🎬 Twisty Shorts</div>
     <div class="shorts-grid" id="shortsFeed"></div>
   </div>
 
   <!-- TAB 3: MESSAGES -->
   <div id="tabMessages" class="hidden">
-    <div class="msg-box">
-      <h3 style="font-size:15px; margin-bottom:10px; color:#111827;">💬 Community & Creator Messages</h3>
+    <div class="msg-wrap">
+      <h3 style="font-size:15px; margin-bottom:10px;">💬 Messages & Community</h3>
       <div class="msg-list" id="chatList"></div>
-      <div class="msg-input-row">
+      <div class="msg-row">
         <input type="text" id="chatInput" placeholder="Write a message...">
         <button onclick="sendMessage()">Send</button>
       </div>
     </div>
   </div>
 
-  <!-- TAB 4: PROFILE & CREATOR STUDIO -->
+  <!-- TAB 4: INSTAGRAM-STYLE PROFILE -->
   <div id="tabProfile" class="hidden">
-    <div class="profile-card">
-      <div class="p-avatar" id="profAvatar">U</div>
-      <div class="p-name" id="profName">User Name</div>
-      <div class="p-user" id="profUser">@username</div>
-
-      <div class="studio-grid">
-        <div class="stat-tile">
-          <b id="statVideos">0</b>
-          <span id="lblVideos">Videos</span>
-        </div>
-        <div class="stat-tile">
-          <b id="statViews">0</b>
-          <span id="lblViews">Total Views</span>
-        </div>
-        <div class="stat-tile">
-          <b id="statDollars">$0.00</b>
-          <span id="lblEarnings">Earnings ($)</span>
-        </div>
-      </div>
-
-      <p style="font-size:11.5px; color:#6B7280; margin-bottom:12px;">Rate: $0.60 (₹50) per 1,000 Long Views • Min Withdraw: $6.00 (₹500)</p>
-      <a href="#" id="profUploadBtn" target="_blank" class="withdraw-btn" style="display:block; text-decoration:none; margin-bottom:8px;">+ Upload New Video</a>
-      <button class="withdraw-btn" style="background:#111827;" onclick="requestWithdraw()">Withdraw Earnings (UPI / Bank)</button>
-      <button class="logout-btn" onclick="logoutUser()">Logout Account</button>
+    <div class="insta-top">
+      <h3 id="instaHeaderUser">@username</h3>
+      <button class="insta-menu-btn" onclick="openDrawer()">☰</button>
     </div>
+
+    <div class="insta-header">
+      <div class="insta-dp" id="profAvatar" onclick="document.getElementById('dpFileInput').click()">U</div>
+      <input type="file" id="dpFileInput" accept="image/*" class="hidden" onchange="uploadProfilePhoto(event)">
+      <div class="insta-stats">
+        <div><b id="statPosts">0</b><span>Posts</span></div>
+        <div><b id="statFollowers">0</b><span>Followers</span></div>
+        <div><b id="statFollowing">0</b><span>Following</span></div>
+      </div>
+    </div>
+
+    <div class="insta-bio-sec">
+      <h4 id="profName">User Name</h4>
+      <p id="profBio">Creator on Twisty 🎬</p>
+      <div class="insta-btns">
+        <button class="insta-btn" onclick="editBio()">Edit Profile</button>
+        <button class="insta-btn" onclick="openSubModal('uploadModal')">+ New Post / Reel</button>
+      </div>
+    </div>
+
+    <div class="insta-tabs">
+      <div class="i-tab active" id="iTabPosts" onclick="switchInstaGrid('posts')">⊞ Posts</div>
+      <div class="i-tab" id="iTabReels" onclick="switchInstaGrid('reels')">🎬 Reels</div>
+    </div>
+    <div class="insta-grid" id="instaGridContent"></div>
   </div>
 
 </div>
 
-<!-- BOTTOM 4-TAB NAVIGATION -->
+<!-- THREE-LINE DRAWER MENU (☰) -->
+<div class="drawer-bg hidden" id="drawerMenu" onclick="if(event.target===this)closeDrawer()">
+  <div class="drawer-box">
+    <div class="drawer-handle"></div>
+    <div class="drawer-item" onclick="openModal('earningsModal')">💰 Earnings & Withdraw</div>
+    <div class="drawer-item" onclick="openModal('activityModal')">📊 Your Activity</div>
+    <div class="drawer-item" onclick="openModal('aboutModal')">ℹ️ About Twisty & Rules</div>
+    <div class="drawer-item" style="color:#E11D48;" onclick="logoutUser()">🚪 Logout</div>
+  </div>
+</div>
+
+<!-- EARNINGS MODAL -->
+<div class="modal-bg hidden" id="earningsModal">
+  <div class="modal-box">
+    <h3>💰 Creator Earnings</h3>
+    <div style="background:#FFF1F2; padding:16px; border-radius:12px; text-align:center; margin-bottom:12px;">
+      <span style="font-size:12px; color:#6B7280;">Available Balance</span>
+      <h2 style="font-size:28px; color:#E11D48; margin:4px 0;" id="drawerDollars">$0.00</h2>
+      <span style="font-size:12px; color:#374151;">Total Valid Views: <b id="drawerViews">0</b></span>
+    </div>
+    <button class="primary-btn" onclick="requestWithdraw()">Withdraw Balance (UPI / Bank)</button>
+    <button class="sec-btn" onclick="closeAllModals()">Close</button>
+  </div>
+</div>
+
+<!-- YOUR ACTIVITY MODAL -->
+<div class="modal-bg hidden" id="activityModal">
+  <div class="modal-box">
+    <h3>📊 Your Activity</h3>
+    <p style="font-size:13.5px; color:#374151; margin-bottom:8px;">• Videos Uploaded: <b id="actVideos">0</b></p>
+    <p style="font-size:13.5px; color:#374151; margin-bottom:8px;">• Total Views Earned: <b id="actViews">0</b></p>
+    <p style="font-size:13.5px; color:#374151; margin-bottom:14px;">• Account Status: <b style="color:#16A34A;">Active & Verified</b></p>
+    <button class="sec-btn" onclick="closeAllModals()">Close</button>
+  </div>
+</div>
+
+<!-- ABOUT MODAL -->
+<div class="modal-bg hidden" id="aboutModal">
+  <div class="modal-box">
+    <h3>ℹ️ About Twisty</h3>
+    <p style="font-size:13px; color:#374151; line-height:1.5; margin-bottom:10px;"><b>Founder & CEO:</b> Mr. Risail Yadav</p>
+    <p style="font-size:12.5px; color:#6B7280; line-height:1.5; margin-bottom:14px;">Twisty is a global video & micro-drama community. Only original content is allowed. Valid views (30s+ watch time) automatically credit creator earnings.</p>
+    <button class="sec-btn" onclick="closeAllModals()">Close</button>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS MODAL -->
+<div class="modal-bg hidden" id="notifModal">
+  <div class="modal-box">
+    <h3>🔔 Notifications</h3>
+    <p style="font-size:13px; color:#374151; margin-bottom:14px;">• Welcome to Twisty! Start watching or uploading videos from your gallery.</p>
+    <button class="sec-btn" onclick="closeAllModals()">Close</button>
+  </div>
+</div>
+
+<!-- DIRECT GALLERY UPLOAD MODAL -->
+<div class="modal-bg hidden" id="uploadModal">
+  <div class="modal-box">
+    <h3>📤 Upload Video from Gallery</h3>
+    <input type="text" id="vidTitleInput" placeholder="Enter Video Title">
+    <select id="vidTypeInput">
+      <option value="long">Long Video (Post)</option>
+      <option value="short">Short Video (Reel)</option>
+    </select>
+    <input type="file" id="galleryVideoInput" accept="video/*">
+    <div class="prog-bar"><div class="prog-fill" id="uploadProgress"></div></div>
+    <p id="uploadStatusText" style="font-size:12px; color:#E11D48; font-weight:600; margin-bottom:8px;"></p>
+    <button class="primary-btn" onclick="startGalleryUpload()">Upload Now</button>
+    <button class="sec-btn" onclick="closeAllModals()">Cancel</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
 <div class="bottom-nav">
   <button class="nav-btn active" id="navHome" onclick="switchTab('Home')">
-    <span class="ico">🏠</span><span id="navTxtHome">Home</span>
+    <span class="ico">🏠</span><span>Home</span>
   </button>
   <button class="nav-btn" id="navShorts" onclick="switchTab('Shorts')">
-    <span class="ico">🎬</span><span id="navTxtShorts">Shorts</span>
+    <span class="ico">🎬</span><span>Shorts</span>
   </button>
   <button class="nav-btn" id="navMessages" onclick="switchTab('Messages')">
-    <span class="ico">💬</span><span id="navTxtMessages">Messages</span>
+    <span class="ico">💬</span><span>Messages</span>
   </button>
   <button class="nav-btn" id="navProfile" onclick="switchTab('Profile')">
-    <span class="ico">👤</span><span id="navTxtProfile">Profile</span>
+    <span class="ico">👤</span><span>Profile</span>
   </button>
 </div>
 
 <script>
 const cdn = "https://www.gstatic" + ".com/firebasejs/9.23.0/firebase-";
-["app", "auth", "database"].forEach(m => {
+["app", "auth", "database", "storage"].forEach(function(m) {
   document.write('<scr' + 'ipt src="' + cdn + m + '-compat.js"></scr' + 'ipt>');
 });
 </script>
 
 <script>
-const uploadFormUrl = "https://docs.google" + ".com/forms";
-document.getElementById('topUploadBtn').href = uploadFormUrl;
-document.getElementById('profUploadBtn').href = uploadFormUrl;
-
 const firebaseConfig = {
   apiKey: "AIzaSyBbDt9QCpKMhjwkOaPyE8xpsYn-9aNd1Z8",
   authDomain: "twisty-df3f3" + ".firebaseapp.com",
@@ -264,30 +379,27 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.database();
+const storage = firebase.storage();
 
 let currentUser = null;
-let userData = { name: "User", username: "user", videosCount: 0, totalViews: 0 };
+let userData = { name: "User", username: "user", bio: "", photoUrl: "", videosCount: 0, totalViews: 0 };
+let userUploads = [];
 
-const langData = {
-  en: { status: "Your Status", home: "Home", shorts: "Shorts", msgs: "Messages", prof: "Profile", vids: "Videos", views: "Total Views", earn: "Earnings ($)" },
-  hi: { status: "आपका स्टेटस", home: "होम", shorts: "शॉर्ट्स", msgs: "मैसेज", prof: "प्रोफ़ाइल", vids: "वीडियो", views: "कुल व्यूज", earn: "कमाई ($)" },
-  hinglish: { status: "Your Status", home: "Home", shorts: "Reels", msgs: "Messages", prof: "Profile", vids: "Videos", views: "Views", earn: "Dollars ($)" }
-};
-
-function changeLanguage(lang) {
-  const t = langData[lang] || langData.en;
-  document.getElementById('txtYourStatus').innerText = t.status;
-  document.getElementById('navTxtHome').innerText = t.home;
-  document.getElementById('navTxtShorts').innerText = t.shorts;
-  document.getElementById('navTxtMessages').innerText = t.msgs;
-  document.getElementById('navTxtProfile').innerText = t.prof;
-  document.getElementById('lblVideos').innerText = t.vids;
-  document.getElementById('lblViews').innerText = t.views;
-  document.getElementById('lblEarnings').innerText = t.earn;
+function stopVideoPlayback() {
+  clearInterval(adInterval);
+  clearTimeout(viewTimer);
+  const box = document.getElementById('playerBox');
+  if (box) box.innerHTML = '';
 }
 
 function switchTab(tabName) {
-  ['Home', 'Shorts', 'Messages', 'Profile'].forEach(t => {
+  if (tabName !== 'Home') {
+    stopVideoPlayback();
+  } else if (document.getElementById('playerBox').innerHTML === '') {
+    selectEpisode(currentEpIdx);
+  }
+
+  ['Home', 'Shorts', 'Messages', 'Profile'].forEach(function(t) {
     document.getElementById('tab' + t).classList.add('hidden');
     document.getElementById('nav' + t).classList.remove('active');
   });
@@ -296,36 +408,145 @@ function switchTab(tabName) {
   window.scrollTo(0, 0);
 }
 
-auth.onAuthStateChanged(user => {
+function openDrawer() { document.getElementById('drawerMenu').classList.remove('hidden'); }
+function closeDrawer() { document.getElementById('drawerMenu').classList.add('hidden'); }
+function openModal(id) { closeDrawer(); document.getElementById(id).classList.remove('hidden'); }
+function openSubModal(id) { closeDrawer(); document.getElementById(id).classList.remove('hidden'); }
+function closeAllModals() {
+  ['earningsModal', 'activityModal', 'aboutModal', 'notifModal', 'uploadModal'].forEach(function(id) {
+    document.getElementById(id).classList.add('hidden');
+  });
+}
+
+function changeLanguage(lang) {
+  document.getElementById('txtStatus').innerText = (lang === 'hi') ? 'आपका स्टेटस' : 'Your Status';
+}
+
+auth.onAuthStateChanged(function(user) {
   if (!user) {
     window.location.replace("index.html");
     return;
   }
   currentUser = user;
-  db.ref(`users/${user.uid}`).on('value', snap => {
+  db.ref('users/' + user.uid).on('value', function(snap) {
     if (snap.exists()) {
       userData = snap.val();
+      document.getElementById('instaHeaderUser').innerText = '@' + userData.username;
       document.getElementById('profName').innerText = userData.name || "Creator";
-      document.getElementById('profUser').innerText = `@${userData.username}`;
-      document.getElementById('profAvatar').innerText = (userData.name || "U").charAt(0).toUpperCase();
+      document.getElementById('profBio').innerText = userData.bio || "Creator on Twisty 🎬";
+
+      const av = document.getElementById('profAvatar');
+      if (userData.photoUrl) {
+        av.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = userData.photoUrl;
+        av.appendChild(img);
+      } else {
+        av.innerText = (userData.name || "U").charAt(0).toUpperCase();
+      }
 
       const vids = userData.videosCount || 0;
       const views = userData.totalViews || 0;
       const dollars = ((views / 1000) * 0.60).toFixed(2);
-      document.getElementById('statVideos').innerText = vids;
-      document.getElementById('statViews').innerText = views;
-      document.getElementById('statDollars').innerText = `$${dollars}`;
+
+      document.getElementById('statPosts').innerText = vids;
+      document.getElementById('drawerDollars').innerText = '$' + dollars;
+      document.getElementById('drawerViews').innerText = views;
+      document.getElementById('actVideos').innerText = vids;
+      document.getElementById('actViews').innerText = views;
+
+      db.ref('creators/' + userData.username + '/followers').on('value', function(fSnap) {
+        document.getElementById('statFollowers').innerText = fSnap.numChildren();
+      });
     }
   });
+
+  db.ref('submissions').orderByChild('uid').equalTo(user.uid).on('value', function(snap) {
+    userUploads = [];
+    snap.forEach(function(c) { userUploads.push(c.val()); });
+    switchInstaGrid('posts');
+  });
+
   syncRealtimeStats();
   loadMessages();
 });
 
+function switchInstaGrid(type) {
+  document.getElementById('iTabPosts').classList.toggle('active', type === 'posts');
+  document.getElementById('iTabReels').classList.toggle('active', type === 'reels');
+  const grid = document.getElementById('instaGridContent');
+  grid.innerHTML = '';
+
+  const filtered = userUploads.filter(function(item) {
+    return type === 'posts' ? item.type === 'long' : item.type === 'short';
+  });
+
+  if (filtered.length === 0) {
+    const empty = document.createElement('div');
+    empty.style.cssText = 'grid-column:span 3;text-align:center;padding:30px;color:#6B7280;font-size:13px;';
+    empty.innerText = 'No ' + type + ' uploaded yet.';
+    grid.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(function(v) {
+    const div = document.createElement('div');
+    div.className = 'grid-item';
+    div.innerText = '🎬 ' + v.title;
+    grid.appendChild(div);
+  });
+}
+
+function editBio() {
+  const newBio = prompt("Edit Bio:", userData.bio || "");
+  if (newBio !== null && currentUser) {
+    db.ref('users/' + currentUser.uid).update({ bio: newBio.trim() });
+  }
+}
+
+function uploadProfilePhoto(e) {
+  const file = e.target.files[0];
+  if (!file || !currentUser) return;
+  const ref = storage.ref('avatars/' + currentUser.uid + '.jpg');
+  ref.put(file).then(function() { return ref.getDownloadURL(); }).then(function(url) {
+    db.ref('users/' + currentUser.uid).update({ photoUrl: url });
+  }).catch(function() { alert("Enable Firebase Storage first!"); });
+}
+
+function startGalleryUpload() {
+  const title = document.getElementById('vidTitleInput').value.trim();
+  const type = document.getElementById('vidTypeInput').value;
+  const file = document.getElementById('galleryVideoInput').files[0];
+  const status = document.getElementById('uploadStatusText');
+
+  if (!title) { status.innerText = "Enter video title!"; return; }
+  if (!file) { status.innerText = "Select a video from gallery!"; return; }
+
+  const path = 'uploads/' + userData.username + '/' + Date.now() + '_' + file.name;
+  const task = storage.ref(path).put(file);
+
+  task.on('state_changed',
+    function(snap) {
+      const pct = Math.round((snap.bytesTransferred / snap.totalBytes) * 100);
+      document.getElementById('uploadProgress').style.width = pct + '%';
+      status.innerText = 'Uploading: ' + pct + '%';
+    },
+    function() { status.innerText = 'Enable Firebase Storage first!'; },
+    function() {
+      task.snapshot.ref.getDownloadURL().then(function(url) {
+        db.ref('submissions').push({ uid: currentUser.uid, username: userData.username, title: title, type: type, videoUrl: url, timestamp: Date.now() });
+        db.ref('users/' + currentUser.uid).update({ videosCount: (userData.videosCount || 0) + 1 });
+        status.innerText = '✅ Uploaded!';
+        setTimeout(closeAllModals, 1200);
+      });
+    }
+  );
+}
+
 function postStatus() {
-  const txt = prompt("Write your Status / Update:");
+  const txt = prompt("Write your Status:");
   if (txt && currentUser) {
-    db.ref('messages').push({ user: `@${userData.username} (Status)`, text: txt });
-    alert("✅ Status posted!");
+    db.ref('messages').push({ user: '@' + userData.username + ' (Status)', text: txt });
   }
 }
 
@@ -333,19 +554,22 @@ function sendMessage() {
   const inp = document.getElementById('chatInput');
   const txt = inp.value.trim();
   if (!txt || !currentUser) return;
-  db.ref('messages').push({ user: `@${userData.username}`, text: txt });
+  db.ref('messages').push({ user: '@' + userData.username, text: txt });
   inp.value = '';
 }
 
 function loadMessages() {
-  db.ref('messages').limitToLast(20).on('value', snap => {
+  db.ref('messages').limitToLast(20).on('value', function(snap) {
     const list = document.getElementById('chatList');
     list.innerHTML = '';
-    snap.forEach(child => {
+    snap.forEach(function(child) {
       const m = child.val();
       const div = document.createElement('div');
       div.className = 'msg-bubble';
-      div.innerHTML = `<b>${m.user}</b>${m.text}`;
+      const b = document.createElement('b');
+      b.innerText = m.user;
+      div.appendChild(b);
+      div.appendChild(document.createTextNode(m.text));
       list.appendChild(div);
     });
   });
@@ -353,15 +577,14 @@ function loadMessages() {
 
 function logoutUser() {
   if (confirm("Logout from Twisty?")) {
-    auth.signOut().then(() => window.location.replace("index.html"));
+    stopVideoPlayback();
+    auth.signOut().then(function() { window.location.replace("index.html"); });
   }
 }
 
 function requestWithdraw() {
-  const upi = prompt("Enter your UPI ID or PayPal Email (Minimum $6.00 / ₹500):");
-  if (upi) {
-    alert(`✅ Withdrawal request submitted for @${userData.username} (${upi}).`);
-  }
+  const upi = prompt("Enter UPI ID or PayPal Email:");
+  if (upi) alert('✅ Withdrawal request submitted for @' + userData.username);
 }
 
 const allStories = {
@@ -372,9 +595,9 @@ const allStories = {
     creatorName: "Rahul Verma",
     ytThumb: "dQw4w9WgXcQ",
     episodes: [
-      { id: 1, title: "Part 1: The Hidden Heir", ytId: "dQw4w9WgXcQ", start: 0, end: 1500, adSeconds: 0, summary: "A wealthy family mocks their new servant without knowing he owns their entire business empire." },
-      { id: 2, title: "Part 2: The Secret Diary", ytId: "dQw4w9WgXcQ", start: 0, end: 1500, adSeconds: 30, summary: "An old diary reveals the truth behind his humble disguise." },
-      { id: 3, title: "Part 3: Boardroom Twist", ytId: "dQw4w9WgXcQ", start: 0, end: 1500, adSeconds: 30, summary: "When the company faces bankruptcy, the true owner steps forward." }
+      { id: 1, title: "Part 1", ytId: "dQw4w9WgXcQ", start: 0, end: 1500, adSeconds: 0, summary: "A wealthy family mocks their new servant without knowing he owns their entire business empire." },
+      { id: 2, title: "Part 2", ytId: "dQw4w9WgXcQ", start: 0, end: 1500, adSeconds: 30, summary: "An old diary reveals the truth behind his humble disguise." },
+      { id: 3, title: "Part 3", ytId: "dQw4w9WgXcQ", start: 0, end: 1500, adSeconds: 30, summary: "When the company faces bankruptcy, the true owner steps forward." }
     ]
   },
   short1: {
@@ -384,9 +607,9 @@ const allStories = {
     creatorName: "Ankit Stories",
     ytThumb: "dQw4w9WgXcQ",
     episodes: [
-      { id: 1, title: "Short 1: Interview", ytId: "dQw4w9WgXcQ", start: 0, end: 180, adSeconds: 0, summary: "Security throws out a young candidate before the interview." },
-      { id: 2, title: "Short 2: Entry", ytId: "dQw4w9WgXcQ", start: 180, end: 360, adSeconds: 15, summary: "Moments later, the chief investor arrives and recognizes him." },
-      { id: 3, title: "Short 3: Lesson", ytId: "dQw4w9WgXcQ", start: 360, end: 540, adSeconds: 15, summary: "A calm response teaches everyone respect." }
+      { id: 1, title: "Short 1", ytId: "dQw4w9WgXcQ", start: 0, end: 180, adSeconds: 0, summary: "Security throws out a young candidate before the interview." },
+      { id: 2, title: "Short 2", ytId: "dQw4w9WgXcQ", start: 180, end: 360, adSeconds: 15, summary: "Moments later, the chief investor arrives and recognizes him." },
+      { id: 3, title: "Short 3", ytId: "dQw4w9WgXcQ", start: 360, end: 540, adSeconds: 15, summary: "A calm response teaches everyone respect." }
     ]
   }
 };
@@ -399,21 +622,40 @@ let viewTimer = null;
 function toggleSubscribe() {
   if (!currentUser) return;
   const cId = allStories[currentStoryKey].creatorId;
-  const ref = db.ref(`creators/${cId}/followers/${currentUser.uid}`);
-  ref.once('value', s => s.exists() ? ref.remove() : ref.set(true));
+  const ref = db.ref('creators/' + cId + '/followers/' + currentUser.uid);
+  ref.once('value', function(s) {
+    if (s.exists()) {
+      ref.remove();
+      document.getElementById('statFollowing').innerText = '0';
+    } else {
+      ref.set(true);
+      document.getElementById('statFollowing').innerText = '1';
+    }
+  });
 }
 
 function toggleLike() {
   if (!currentUser) return;
   const ref = db.ref('stories/' + currentStoryKey + '/likes/' + currentUser.uid);
-  ref.once('value', function(s) { if (s.exists()) { ref.remove(); } else { ref.set(true); } });
+  ref.once('value', function(s) { if (s.exists()) ref.remove(); else ref.set(true); });
 }
 
 function trackValidView(storyKey) {
   clearTimeout(viewTimer);
   viewTimer = setTimeout(function() {
     if (!currentUser) return;
-    db.ref('stories/' + storyKey + '/validViews/' + currentUser.uid).set(true);
+    const viewRef = db.ref('stories/' + storyKey + '/validViews/' + currentUser.uid);
+    viewRef.once('value', function(snap) {
+      if (!snap.exists()) {
+        viewRef.set(true);
+        const creatorUsername = allStories[storyKey].creatorId;
+        db.ref('users').orderByChild('username').equalTo(creatorUsername).once('value', function(uSnap) {
+          uSnap.forEach(function(child) {
+            child.ref.update({ totalViews: (child.val().totalViews || 0) + 1 });
+          });
+        });
+      }
+    });
   }, 30000);
 }
 
@@ -428,7 +670,7 @@ function syncRealtimeStats() {
   });
 
   db.ref('stories/' + currentStoryKey + '/validViews').on('value', function(snap) {
-    document.getElementById('storyStats').innerText = snap.numChildren() + ' Views • Twisty Originals';
+    document.getElementById('storyStats').innerText = snap.numChildren() + ' Views • Twisty';
   });
 
   db.ref('stories/' + currentStoryKey + '/likes').on('value', function(snap) {
@@ -451,7 +693,7 @@ function loadStory(storyKey) {
 
   renderEpisodes();
   selectEpisode(0);
-  renderShorts();
+  renderYouTubeHomeFeeds('');
   syncRealtimeStats();
 }
 
@@ -461,7 +703,7 @@ function renderEpisodes() {
   allStories[currentStoryKey].episodes.forEach(function(ep, idx) {
     const btn = document.createElement('button');
     btn.className = 'ep-pill' + (idx === currentEpIdx ? ' active' : '');
-    btn.innerText = 'Part ' + ep.id;
+    btn.innerText = ep.title;
     btn.onclick = function() { selectEpisode(idx); };
     grid.appendChild(btn);
   });
@@ -481,10 +723,36 @@ function selectEpisode(idx) {
 
 function showAdBreak(ep) {
   const box = document.getElementById('playerBox');
+  box.innerHTML = '';
   let t = ep.adSeconds;
-  box.innerHTML = '<div class="ad-overlay"><div class="ad-tag">Sponsored Ad</div><div><h4 style="color:#111827;margin-bottom:4px;">Loading Free Episode...</h4><p style="font-size:12px;color:#6B7280;">Your video starts in a moment</p></div><button class="skip-btn" id="skipBtn" disabled>Skip in ' + t + 's</button></div>';
 
-  const btn = document.getElementById('skipBtn');
+  const overlay = document.createElement('div');
+  overlay.className = 'ad-overlay';
+
+  const tag = document.createElement('div');
+  tag.className = 'ad-tag';
+  tag.innerText = 'Sponsored Ad';
+
+  const mid = document.createElement('div');
+  const h4 = document.createElement('h4');
+  h4.style.cssText = 'color:#111827;margin-bottom:4px;';
+  h4.innerText = 'Loading Video...';
+  const p = document.createElement('p');
+  p.style.cssText = 'font-size:12px;color:#6B7280;';
+  p.innerText = 'Starts in a moment';
+  mid.appendChild(h4);
+  mid.appendChild(p);
+
+  const btn = document.createElement('button');
+  btn.className = 'skip-btn';
+  btn.disabled = true;
+  btn.innerText = 'Skip in ' + t + 's';
+
+  overlay.appendChild(tag);
+  overlay.appendChild(mid);
+  overlay.appendChild(btn);
+  box.appendChild(overlay);
+
   adInterval = setInterval(function() {
     t--;
     if (t > 0) btn.innerText = 'Skip in ' + t + 's';
@@ -517,19 +785,75 @@ function shareWhatsApp() {
   window.open(waBase + encodeURIComponent(text), '_blank');
 }
 
-function renderShorts() {
-  const feed = document.getElementById('shortsFeed');
-  feed.innerHTML = '';
+function filterVideos(query) {
+  renderYouTubeHomeFeeds(query.toLowerCase());
+}
+
+function renderYouTubeHomeFeeds(q) {
+  const longList = document.getElementById('ytLongList');
+  const shortsShelf = document.getElementById('ytShortsShelf');
+  const shortsGrid = document.getElementById('shortsFeed');
+  longList.innerHTML = '';
+  shortsShelf.innerHTML = '';
+  shortsGrid.innerHTML = '';
+
   const imgBase = 'https://img.youtube' + '.com/vi/';
 
   Object.keys(allStories).forEach(function(key) {
     const s = allStories[key];
+    if (q && !s.title.toLowerCase().includes(q) && !s.creatorName.toLowerCase().includes(q)) return;
     const thumbUrl = imgBase + s.ytThumb + '/hqdefault.jpg';
-    const card = document.createElement('div');
-    card.className = 'reel-card';
-    card.onclick = function() { loadStory(key); };
-    card.innerHTML = '<div class="reel-thumb"><img src="' + thumbUrl + '" alt=""><span class="reel-views">▶ Watch</span></div><div class="reel-info"><h4>' + s.title + '</h4><p>' + s.creatorName + '</p></div>';
-    feed.appendChild(card);
+
+    if (s.type === 'long') {
+      const card = document.createElement('div');
+      card.className = 'yt-long-card';
+      card.onclick = function() { loadStory(key); };
+      const th = document.createElement('div');
+      th.className = 'yt-thumb';
+      const im = document.createElement('img');
+      im.src = thumbUrl;
+      th.appendChild(im);
+      const inf = document.createElement('div');
+      inf.className = 'yt-info';
+      const h4 = document.createElement('h4');
+      h4.innerText = s.title;
+      const p = document.createElement('p');
+      p.innerText = s.creatorName + ' • 3 Parts';
+      inf.appendChild(h4);
+      inf.appendChild(p);
+      card.appendChild(th);
+      card.appendChild(inf);
+      longList.appendChild(card);
+    } else {
+      const shelfItem = document.createElement('div');
+      shelfItem.className = 'short-tile';
+      shelfItem.onclick = function() { loadStory(key); };
+      const im = document.createElement('img');
+      im.src = thumbUrl;
+      const tt = document.createElement('div');
+      tt.className = 'short-tile-title';
+      tt.innerText = s.title;
+      shelfItem.appendChild(im);
+      shelfItem.appendChild(tt);
+      shortsShelf.appendChild(shelfItem);
+    }
+
+    const reelCard = document.createElement('div');
+    reelCard.className = 'reel-card';
+    reelCard.onclick = function() { loadStory(key); };
+    const rIm = document.createElement('img');
+    rIm.src = thumbUrl;
+    const rOv = document.createElement('div');
+    rOv.className = 'reel-overlay';
+    const rH4 = document.createElement('h4');
+    rH4.innerText = s.title;
+    const rP = document.createElement('p');
+    rP.innerText = s.creatorName;
+    rOv.appendChild(rH4);
+    rOv.appendChild(rP);
+    reelCard.appendChild(rIm);
+    reelCard.appendChild(rOv);
+    shortsGrid.appendChild(reelCard);
   });
 }
 
