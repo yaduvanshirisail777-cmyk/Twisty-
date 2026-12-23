@@ -602,6 +602,36 @@ auth.onAuthStateChanged(function(user) {
     switchInstaGrid('posts');
     renderHomeFeeds(document.getElementById('searchInput').value.toLowerCase());
   });
+  const autoChannels = [
+    { id: "UCq-Fj5jknLsUf-MWSy4_brA", name: "T-Series", type: "long" },
+    { id: "UC6-F5tO8uklgE9Zy8IvbdFw", name: "Sony SAB", type: "long" },
+    { id: "UCX6OQ3DkcsbYNE6H8uQQuVA", name: "MrBeast", type: "short" },
+    { id: "UC7v3-2KcnKvdh4jpKvD2TiQ", name: "Viral Dramas", type: "short" }
+  ];
+  autoChannels.forEach(function(ch) {
+    const rssUrl = "https://www.youtube" + ".com/feeds/videos.xml?channel_id=" + ch.id;
+    const apiUrl = "https://api.rss2json" + ".com/v1/api.json?rss_url=" + encodeURIComponent(rssUrl);
+    fetch(apiUrl).then(function(r) { return r.json(); }).then(function(data) {
+      if (data && data.items) {
+        data.items.slice(0, 4).forEach(function(item) {
+          const vidId = (item.guid || "").split(":").pop();
+          if (vidId && !allStories["yt_" + vidId]) {
+            allStories["yt_" + vidId] = {
+              type: ch.type,
+              durationText: ch.type === "short" ? "0:59" : "15:20",
+              title: item.title,
+              creatorId: ch.name.toLowerCase().replace(/\s+/g, "_"),
+              creatorName: item.author || ch.name,
+              thumbUrl: "https://img.youtube" + ".com/vi/" + vidId + "/hqdefault.jpg",
+              ytId: vidId,
+              summary: "Trending on Twisty • " + (item.author || ch.name)
+            };
+          }
+        });
+        renderHomeFeeds(document.getElementById('searchInput').value.toLowerCase());
+      }
+    }).catch(function() {});
+  });
 
   loadMessages();
   loadStory('story1');
@@ -1137,14 +1167,20 @@ function playActiveStory() {
     vid.autoplay = true;
     vid.playsInline = true;
     box.appendChild(vid);
-  } else {
-    const ytBase = 'https://www.youtube' + '.com/embed/';
+    } else {
+    const ytBase = 'https://www.youtube-nocookie' + '.com/embed/';
     const ifr = document.createElement('iframe');
-    ifr.src = ytBase + s.ytId + '?autoplay=1&rel=0';
+    ifr.src = ytBase + s.ytId + '?autoplay=1&modestbranding=1&rel=0&iv_load_policy=3&playsinline=1';
     ifr.allow = 'autoplay; encrypted-media';
     ifr.allowFullscreen = true;
     box.appendChild(ifr);
+
+    const mask = document.createElement('div');
+    mask.style.cssText = 'position:absolute;top:0;left:0;right:0;height:46px;background:linear-gradient(#000,rgba(0,0,0,0.75),transparent);z-index:10;display:flex;align-items:center;padding:0 12px;';
+    mask.innerHTML = '<span style="color:#E11D48;font-weight:800;font-size:12px;letter-spacing:0.5px;">● TWISTY</span>';
+    box.appendChild(mask);
   }
+
   trackValidView(currentStoryKey);
 }
 
