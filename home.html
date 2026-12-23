@@ -24,6 +24,7 @@
 
   .container { max-width: 500px; margin: 0 auto; }
 
+  /* Stories Bar */
   .stories-bar { display: flex; gap: 12px; overflow-x: auto; padding: 10px 12px; border-bottom: 1px solid #F3F4F6; scrollbar-width: none; }
   .stories-bar::-webkit-scrollbar { display: none; }
   .story-item { text-align: center; flex-shrink: 0; cursor: pointer; }
@@ -32,43 +33,41 @@
   .story-ring img, .s-av { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #FFF; background: #FFF1F2; color: #E11D48; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
   .story-item span { font-size: 10.5px; color: #374151; display: block; max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+  /* Video Player & Meta */
   .player-box { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; }
   iframe, video { width: 100%; height: 100%; border: none; object-fit: contain; background: #000; }
-
   .yt-meta { padding: 12px; border-bottom: 1px solid #E5E7EB; }
   .yt-meta h2 { font-size: 16px; color: #0F0F0F; margin-bottom: 4px; }
   .yt-sub { font-size: 12px; color: #606060; margin-bottom: 10px; }
-  
   .yt-channel-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   .yt-ch-left { display: flex; align-items: center; gap: 10px; }
-  .ch-av { width: 36px; height: 36px; border-radius: 50%; background: #E11D48; color: #FFF; display: flex; align-items: center; justify-content: center; font-weight: 700; }
-  .follow-btn { background: #0F0F0F; color: #FFF; border: none; padding: 7px 16px; border-radius: 18px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s; }
+  .ch-av { width: 36px; height: 36px; border-radius: 50%; background: #E11D48; color: #FFF; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+  .follow-btn { background: #0F0F0F; color: #FFF; border: none; padding: 7px 16px; border-radius: 18px; font-size: 12px; font-weight: 600; cursor: pointer; }
   .follow-btn.following { background: #E5E7EB; color: #0F0F0F; }
-
-  .desc-box { background: #F9FAFB; padding: 10px; border-radius: 8px; font-size: 12.5px; color: #374151; margin-bottom: 10px; line-height: 1.45; }
-
+  .desc-box { background: #F9FAFB; padding: 10px; border-radius: 8px; font-size: 12.5px; color: #374151; margin-bottom: 10px; }
   .yt-actions { display: flex; gap: 8px; }
   .chip-btn { background: #F3F4F6; border: none; padding: 7px 14px; border-radius: 18px; font-size: 12px; font-weight: 600; color: #0F0F0F; cursor: pointer; }
   .chip-btn.liked { background: #FFF1F2; color: #E11D48; }
 
-  .sec-head { padding: 14px 12px 6px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  /* Screenshot 2: 2x2 Shorts Grid + Long Videos Feed */
+  .sec-head { padding: 12px 12px 8px; font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .shorts-2x2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 0 12px 14px; }
+  .s2-card { position: relative; aspect-ratio: 9/14; border-radius: 10px; overflow: hidden; background: #111; cursor: pointer; }
+  .s2-card img { width: 100%; height: 100%; object-fit: cover; }
+  .s2-dots { position: absolute; top: 6px; right: 6px; color: #FFF; font-weight: 800; font-size: 16px; text-shadow: 0 1px 3px #000; }
+  .s2-title { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 8px 8px; background: linear-gradient(transparent, rgba(0,0,0,0.85)); color: #FFF; font-size: 12px; font-weight: 600; line-height: 1.25; }
+
   .yt-feed-card { margin-bottom: 16px; cursor: pointer; }
   .yt-feed-thumb { width: 100%; aspect-ratio: 16/9; background: #111; position: relative; overflow: hidden; }
   .yt-feed-thumb img { width: 100%; height: 100%; object-fit: cover; }
   .dur-badge { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); color: #FFF; font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 4px; }
-  
   .yt-feed-info { display: flex; gap: 10px; padding: 10px 12px 0; align-items: flex-start; }
   .yt-feed-text { flex: 1; }
   .yt-feed-text h4 { font-size: 14.5px; color: #0F0F0F; margin-bottom: 3px; line-height: 1.3; }
   .yt-feed-text p { font-size: 12px; color: #606060; }
   .three-dots { background: none; border: none; font-size: 18px; color: #606060; padding: 2px 6px; cursor: pointer; }
 
-  .shorts-shelf { display: flex; gap: 10px; overflow-x: auto; padding: 6px 12px 16px; scrollbar-width: none; }
-  .shorts-shelf::-webkit-scrollbar { display: none; }
-  .short-tile { width: 135px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background: #000; position: relative; aspect-ratio: 9/15; cursor: pointer; }
-  .short-tile img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
-  .short-tile-title { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 8px 8px; background: linear-gradient(transparent, rgba(0,0,0,0.85)); color: #FFF; font-size: 11.5px; font-weight: 600; }
-
+  /* Full-Screen Vertical Reels Scrolling */
   .reels-container { height: calc(100vh - 112px); overflow-y: scroll; scroll-snap-type: y mandatory; background: #000; scrollbar-width: none; }
   .reels-container::-webkit-scrollbar { display: none; }
   .reel-slide { height: calc(100vh - 112px); width: 100%; scroll-snap-align: start; position: relative; background: #000; display: flex; align-items: center; justify-content: center; }
@@ -79,6 +78,61 @@
   .reel-bottom-info h4 { font-size: 15px; margin-bottom: 4px; }
   .reel-bottom-info p { font-size: 12.5px; color: #E5E7EB; }
 
+  /* Screenshot 3: YouTube-Style Full-Page Notifications */
+  .sub-page { position: fixed; inset: 0; background: #FFFFFF; z-index: 220; overflow-y: auto; padding-bottom: 30px; }
+  .sub-header { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #E5E7EB; position: sticky; top: 0; background: #FFF; z-index: 10; }
+  .back-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: #0F0F0F; }
+  .sub-header h3 { font-size: 17px; font-weight: 700; flex: 1; }
+  .filter-chips { display: flex; gap: 8px; padding: 10px 14px; }
+  .f-chip { background: #F3F4F6; border: none; padding: 6px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .f-chip.active { background: #0F0F0F; color: #FFF; }
+
+  .notif-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #F9FAFB; cursor: pointer; }
+  .n-dot { width: 6px; height: 6px; background: #2563EB; border-radius: 50%; flex-shrink: 0; }
+  .n-av { width: 38px; height: 38px; border-radius: 50%; background: #E11D48; color: #FFF; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .n-text { flex: 1; font-size: 13px; color: #0F0F0F; line-height: 1.35; }
+  .n-text span { display: block; font-size: 11px; color: #606060; margin-top: 2px; }
+  .n-thumb { width: 64px; height: 38px; border-radius: 6px; object-fit: cover; background: #111; flex-shrink: 0; }
+
+  /* Screenshot 1: Exact Instagram Profile + Highlights + Clickable Followers Page */
+  .insta-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; }
+  .insta-top h3 { font-size: 17px; font-weight: 800; }
+  .insta-menu-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: #0F0F0F; }
+
+  .insta-header { display: flex; align-items: center; padding: 8px 16px 12px; }
+  .insta-dp { width: 80px; height: 80px; border-radius: 50%; background: #E11D48; color: #FFF; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid #E5E7EB; cursor: pointer; flex-shrink: 0; }
+  .insta-dp img { width: 100%; height: 100%; object-fit: cover; }
+  .insta-right-col { flex: 1; margin-left: 16px; }
+  .insta-realname { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .insta-stats { display: flex; justify-content: space-between; text-align: left; padding-right: 10px; }
+  .insta-stats div { cursor: pointer; }
+  .insta-stats div b { display: block; font-size: 16px; color: #0F0F0F; }
+  .insta-stats div span { font-size: 12px; color: #262626; }
+
+  .insta-bio-sec { padding: 0 16px 12px; }
+  .insta-bio-sec p { font-size: 13px; color: #262626; margin-bottom: 10px; white-space: pre-line; }
+  .insta-btns { display: flex; gap: 8px; margin-bottom: 14px; }
+  .insta-btn { flex: 1; background: #F3F4F6; border: none; padding: 7px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: #0F0F0F; cursor: pointer; }
+
+  .highlights-row { display: flex; gap: 14px; padding: 0 16px 12px; }
+  .hl-item { text-align: center; cursor: pointer; }
+  .hl-circle { width: 58px; height: 58px; border-radius: 50%; border: 1.5px solid #D1D5DB; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 4px; overflow: hidden; }
+  .hl-circle img { width: 100%; height: 100%; object-fit: cover; }
+  .hl-item span { font-size: 11px; color: #262626; }
+
+  .insta-tabs { display: flex; border-top: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB; }
+  .i-tab { flex: 1; padding: 10px; text-align: center; font-size: 14px; font-weight: 600; color: #606060; cursor: pointer; border-bottom: 2px solid transparent; }
+  .i-tab.active { color: #0F0F0F; border-bottom-color: #0F0F0F; }
+  .insta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding-top: 2px; }
+  .grid-item { aspect-ratio: 3/4; background: #111; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 11px; overflow: hidden; cursor: pointer; }
+  .grid-item img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Follower List Row */
+  .f-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid #F3F4F6; }
+  .f-left { display: flex; align-items: center; gap: 10px; }
+  .f-av { width: 42px; height: 42px; border-radius: 50%; background: #FFE4E6; color: #E11D48; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  /* Messages */
   .msg-wrap { padding: 12px; }
   .msg-list { max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
   .msg-bubble { background: #F3F4F6; padding: 9px 12px; border-radius: 12px; font-size: 13px; }
@@ -87,30 +141,7 @@
   .msg-row input { flex: 1; padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 20px; font-size: 13px; outline: none; }
   .msg-row button { background: #E11D48; color: #FFF; border: none; padding: 0 18px; border-radius: 20px; font-weight: 600; cursor: pointer; }
 
-  .insta-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #F3F4F6; }
-  .insta-top h3 { font-size: 16px; font-weight: 700; }
-  .insta-menu-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: #0F0F0F; }
-
-  .insta-header { display: flex; align-items: center; justify-content: space-between; padding: 16px; }
-  .insta-dp { width: 78px; height: 78px; border-radius: 50%; background: #E11D48; color: #FFF; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid #E11D48; cursor: pointer; flex-shrink: 0; }
-  .insta-dp img { width: 100%; height: 100%; object-fit: cover; }
-  .insta-stats { display: flex; flex: 1; justify-content: space-around; text-align: center; margin-left: 12px; }
-  .insta-stats div b { display: block; font-size: 16px; color: #0F0F0F; }
-  .insta-stats div span { font-size: 12px; color: #606060; }
-
-  .insta-bio-sec { padding: 0 16px 14px; }
-  .insta-bio-sec h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
-  .insta-bio-sec p { font-size: 13px; color: #262626; margin-bottom: 10px; }
-  .insta-btns { display: flex; gap: 8px; }
-  .insta-btn { flex: 1; background: #F3F4F6; border: none; padding: 7px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: #0F0F0F; cursor: pointer; }
-
-  .insta-tabs { display: flex; border-top: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB; }
-  .i-tab { flex: 1; padding: 10px; text-align: center; font-size: 13px; font-weight: 600; color: #606060; cursor: pointer; border-bottom: 2px solid transparent; }
-  .i-tab.active { color: #0F0F0F; border-bottom-color: #0F0F0F; }
-  .insta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding-top: 2px; }
-  .grid-item { aspect-ratio: 1/1; background: #111; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 11px; text-align: center; padding: 4px; overflow: hidden; cursor: pointer; }
-  .grid-item img { width: 100%; height: 100%; object-fit: cover; }
-
+  /* Drawer & Modals */
   .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 250; display: flex; align-items: flex-end; }
   .drawer-box { background: #FFF; width: 100%; max-width: 500px; margin: 0 auto; border-radius: 18px 18px 0 0; padding: 18px 16px 28px; }
   .drawer-handle { width: 40px; height: 4px; background: #D1D5DB; border-radius: 4px; margin: 0 auto 14px; }
@@ -146,7 +177,7 @@
     <span style="font-size:13px; margin-right:6px;">🔍</span>
     <input type="text" id="searchInput" placeholder="Search videos, creators..." onkeyup="filterVideos(this.value)">
   </div>
-  <button class="icon-btn" onclick="openSubModal('notifModal')">🔔<span class="notif-dot"></span></button>
+  <button class="icon-btn" onclick="openNotificationsPage()">🔔<span class="notif-dot"></span></button>
   <select class="lang-mini" onchange="changeLanguage(this.value)">
     <option value="en">EN</option>
     <option value="hi">HI</option>
@@ -155,6 +186,7 @@
 
 <div class="container">
 
+  <!-- TAB 1: HOME (STORIES + PLAYER + 2x2 SHORTS GRID + LONG FEED) -->
   <div id="tabHome">
     <div class="stories-bar">
       <div class="story-item" onclick="postStatus()">
@@ -201,17 +233,19 @@
       </div>
     </div>
 
+    <div class="sec-head">⚡ Shorts</div>
+    <div class="shorts-2x2" id="homeShorts2x2"></div>
+
     <div class="sec-head">📺 Recommended Videos</div>
     <div id="ytLongList"></div>
-
-    <div class="sec-head">⚡ Shorts</div>
-    <div class="shorts-shelf" id="ytShortsShelf"></div>
   </div>
 
+  <!-- TAB 2: VERTICAL REELS SCROLLING -->
   <div id="tabShorts" class="hidden">
     <div class="reels-container" id="reelsContainer"></div>
   </div>
 
+  <!-- TAB 3: MESSAGES -->
   <div id="tabMessages" class="hidden">
     <div class="msg-wrap">
       <h3 style="font-size:15px; margin-bottom:10px;">💬 Messages & Community</h3>
@@ -223,6 +257,7 @@
     </div>
   </div>
 
+  <!-- TAB 4: EXACT INSTAGRAM PROFILE -->
   <div id="tabProfile" class="hidden">
     <div class="insta-top">
       <h3 id="instaHeaderUser">@username</h3>
@@ -232,19 +267,32 @@
     <div class="insta-header">
       <div class="insta-dp" id="profAvatar" onclick="document.getElementById('dpFileInput').click()">U</div>
       <input type="file" id="dpFileInput" accept="image/*" class="hidden" onchange="uploadProfilePhoto(event)">
-      <div class="insta-stats">
-        <div><b id="statPosts">0</b><span>Posts</span></div>
-        <div><b id="statFollowers">0</b><span>Followers</span></div>
-        <div><b id="statFollowing">0</b><span>Following</span></div>
+      <div class="insta-right-col">
+        <div class="insta-realname" id="profName">User Name</div>
+        <div class="insta-stats">
+          <div onclick="switchInstaGrid('posts')"><b id="statPosts">0</b><span>posts</span></div>
+          <div onclick="openFollowListPage('followers')"><b id="statFollowers">0</b><span>followers</span></div>
+          <div onclick="openFollowListPage('following')"><b id="statFollowing">0</b><span>following</span></div>
+        </div>
       </div>
     </div>
 
     <div class="insta-bio-sec">
-      <h4 id="profName">User Name</h4>
       <p id="profBio">Creator on Twisty 🎬</p>
       <div class="insta-btns">
-        <button class="insta-btn" onclick="editBio()">Edit Profile</button>
-        <button class="insta-btn" onclick="openSubModal('uploadModal')">+ New Post / Reel</button>
+        <button class="insta-btn" onclick="editBio()">Edit profile</button>
+        <button class="insta-btn" onclick="shareProfileLink()">Share profile</button>
+      </div>
+    </div>
+
+    <div class="highlights-row">
+      <div class="hl-item" onclick="openSubModal('uploadModal')">
+        <div class="hl-circle">+</div>
+        <span>New</span>
+      </div>
+      <div class="hl-item" onclick="switchInstaGrid('reels')">
+        <div class="hl-circle"><img src="icon.png" alt="Fav"></div>
+        <span>Highlights</span>
       </div>
     </div>
 
@@ -257,6 +305,29 @@
 
 </div>
 
+<!-- YOUTUBE-STYLE FULL-PAGE NOTIFICATIONS (SCREENSHOT 3) -->
+<div class="sub-page hidden" id="notifPage">
+  <div class="sub-header">
+    <button class="back-btn" onclick="closeSubPage('notifPage')">←</button>
+    <h3>Notifications</h3>
+  </div>
+  <div class="filter-chips">
+    <button class="f-chip active" id="chipAll" onclick="renderNotifList('all')">All</button>
+    <button class="f-chip" id="chipMentions" onclick="renderNotifList('mentions')">Mentions</button>
+  </div>
+  <div id="notifListContainer"></div>
+</div>
+
+<!-- CLICKABLE FOLLOWERS / FOLLOWING PAGE -->
+<div class="sub-page hidden" id="followListPage">
+  <div class="sub-header">
+    <button class="back-btn" onclick="closeSubPage('followListPage')">←</button>
+    <h3 id="followPageTitle">Followers</h3>
+  </div>
+  <div id="followListContainer"></div>
+</div>
+
+<!-- THREE-LINE DRAWER MENU -->
 <div class="drawer-bg hidden" id="drawerMenu" onclick="if(event.target===this)closeDrawer()">
   <div class="drawer-box">
     <div class="drawer-handle"></div>
@@ -298,14 +369,6 @@
   </div>
 </div>
 
-<div class="modal-bg hidden" id="notifModal">
-  <div class="modal-box">
-    <h3>🔔 Notifications</h3>
-    <p style="font-size:13px; color:#374151; margin-bottom:14px;">• Welcome to Twisty! Select any video from your gallery to publish live instantly.</p>
-    <button class="sec-btn" onclick="closeAllModals()">Close</button>
-  </div>
-</div>
-
 <div class="modal-bg hidden" id="uploadModal">
   <div class="modal-box">
     <h3>📤 Upload Video</h3>
@@ -338,7 +401,6 @@
     <span class="ico">👤</span><span>Profile</span>
   </button>
 </div>
-
 <script>
 const cdn = "https://www.gstatic" + ".com/firebasejs/9.23.0/firebase-";
 ["app", "auth", "database"].forEach(function(m) {
@@ -366,6 +428,9 @@ const db = firebase.database();
 
 let currentUser = null;
 let userData = { name: "User", username: "user", bio: "", photoUrl: "", videosCount: 0, totalViews: 0 };
+let allUsersMap = {};
+let followersUids = [];
+let followingIds = [];
 let userUploads = [];
 let watchHistoryList = [];
 let searchHistoryList = [];
@@ -418,8 +483,10 @@ function switchTab(tabName) {
 function openDrawer() { document.getElementById('drawerMenu').classList.remove('hidden'); }
 function closeDrawer() { document.getElementById('drawerMenu').classList.add('hidden'); }
 function openSubModal(id) { closeDrawer(); document.getElementById(id).classList.remove('hidden'); }
+function closeSubPage(id) { document.getElementById(id).classList.add('hidden'); }
+
 function closeAllModals() {
-  ['historyModal', 'earningsModal', 'activityModal', 'aboutModal', 'notifModal', 'uploadModal'].forEach(function(id) {
+  ['historyModal', 'earningsModal', 'activityModal', 'aboutModal', 'uploadModal'].forEach(function(id) {
     document.getElementById(id).classList.add('hidden');
   });
 }
@@ -451,6 +518,12 @@ auth.onAuthStateChanged(function(user) {
   }
   currentUser = user;
 
+  // Map all users for Followers/Following list
+  db.ref('users').on('value', function(snap) {
+    allUsersMap = {};
+    snap.forEach(function(c) { allUsersMap[c.key] = c.val(); });
+  });
+
   db.ref('users/' + user.uid).on('value', function(snap) {
     if (snap.exists()) {
       userData = snap.val();
@@ -477,9 +550,17 @@ auth.onAuthStateChanged(function(user) {
       document.getElementById('drawerViews').innerText = views;
 
       db.ref('creators/' + userData.username + '/followers').on('value', function(fSnap) {
-        document.getElementById('statFollowers').innerText = fSnap.numChildren();
+        followersUids = [];
+        fSnap.forEach(function(fc) { followersUids.push(fc.key); });
+        document.getElementById('statFollowers').innerText = followersUids.length;
       });
     }
+  });
+
+  db.ref('users/' + user.uid + '/followingList').on('value', function(snap) {
+    followingIds = [];
+    snap.forEach(function(c) { followingIds.push(c.key); });
+    document.getElementById('statFollowing').innerText = followingIds.length;
   });
 
   db.ref('users/' + user.uid + '/watchHistory').limitToLast(20).on('value', function(snap) {
@@ -519,12 +600,119 @@ auth.onAuthStateChanged(function(user) {
       };
     });
     switchInstaGrid('posts');
-    renderYouTubeHomeFeeds(document.getElementById('searchInput').value.toLowerCase());
+    renderHomeFeeds(document.getElementById('searchInput').value.toLowerCase());
   });
 
   loadMessages();
   loadStory('story1');
 });
+
+// SCREENSHOT 3: YOUTUBE-STYLE NOTIFICATIONS PAGE
+function openNotificationsPage() {
+  document.getElementById('notifPage').classList.remove('hidden');
+  renderNotifList('all');
+}
+
+function renderNotifList(filter) {
+  document.getElementById('chipAll').classList.toggle('active', filter === 'all');
+  document.getElementById('chipMentions').classList.toggle('active', filter === 'mentions');
+  const box = document.getElementById('notifListContainer');
+  box.innerHTML = '';
+
+  const keys = Object.keys(allStories).reverse();
+  keys.forEach(function(key) {
+    const s = allStories[key];
+    if (filter === 'mentions' && !s.title.includes('@')) return;
+
+    const row = document.createElement('div');
+    row.className = 'notif-row';
+    row.onclick = function() {
+      closeSubPage('notifPage');
+      if (s.type === 'short') switchTab('Shorts');
+      else loadStory(key);
+    };
+
+    const dot = document.createElement('div');
+    dot.className = 'n-dot';
+
+    const av = document.createElement('div');
+    av.className = 'n-av';
+    av.innerText = s.creatorName.replace('@','').charAt(0).toUpperCase();
+
+    const txt = document.createElement('div');
+    txt.className = 'n-text';
+    txt.innerHTML = '<b>' + s.creatorName + '</b><br>Uploaded: ' + s.title + '<span>Just now</span>';
+
+    const th = document.createElement('img');
+    th.className = 'n-thumb';
+    th.src = s.thumbUrl;
+
+    row.appendChild(dot);
+    row.appendChild(av);
+    row.appendChild(txt);
+    row.appendChild(th);
+    box.appendChild(row);
+  });
+}
+
+// CLICKABLE FOLLOWERS / FOLLOWING PAGE
+function openFollowListPage(mode) {
+  document.getElementById('followPageTitle').innerText = (mode === 'followers') ? 'Followers' : 'Following';
+  const box = document.getElementById('followListContainer');
+  box.innerHTML = '';
+
+  const list = (mode === 'followers') ? followersUids : followingIds;
+  if (list.length === 0) {
+    const empty = document.createElement('div');
+    empty.style.cssText = 'padding:40px;text-align:center;color:#6B7280;font-size:13.5px;';
+    empty.innerText = 'No ' + mode + ' yet.';
+    box.appendChild(empty);
+  } else {
+    list.forEach(function(id) {
+      const u = allUsersMap[id];
+      const displayName = u ? u.name : id;
+      const handle = u ? '@' + u.username : '@' + id;
+
+      const row = document.createElement('div');
+      row.className = 'f-row';
+
+      const left = document.createElement('div');
+      left.className = 'f-left';
+      const av = document.createElement('div');
+      av.className = 'f-av';
+      av.innerText = displayName.charAt(0).toUpperCase();
+      const info = document.createElement('div');
+      info.innerHTML = '<b style="font-size:14px;">' + displayName + '</b><div style="font-size:12px;color:#606060;">' + handle + '</div>';
+      left.appendChild(av);
+      left.appendChild(info);
+
+      const btn = document.createElement('button');
+      btn.className = 'insta-btn';
+      btn.style.cssText = 'flex:none;padding:6px 14px;';
+      btn.innerText = (mode === 'followers') ? 'Remove' : 'Following';
+      btn.onclick = function() {
+        if (mode === 'followers') {
+          db.ref('creators/' + userData.username + '/followers/' + id).remove();
+        } else {
+          db.ref('creators/' + id + '/followers/' + currentUser.uid).remove();
+          db.ref('users/' + currentUser.uid + '/followingList/' + id).remove();
+        }
+        row.remove();
+      };
+
+      row.appendChild(left);
+      row.appendChild(btn);
+      box.appendChild(row);
+    });
+  }
+  document.getElementById('followListPage').classList.remove('hidden');
+}
+
+function shareProfileLink() {
+  const txt = 'Follow @' + userData.username + ' on Twisty: ' + window.location.href;
+  const waBase = 'https://wa' + '.me/?text=';
+  window.open(waBase + encodeURIComponent(txt), '_blank');
+}
 
 function renderHistoryModal() {
   const box = document.getElementById('historyModal').querySelector('.modal-box');
@@ -563,7 +751,7 @@ function renderHistoryModal() {
       closeAllModals();
       switchTab('Home');
       document.getElementById('searchInput').value = s.query;
-      renderYouTubeHomeFeeds(s.query.toLowerCase());
+      renderHomeFeeds(s.query.toLowerCase());
     };
     shBox.appendChild(row);
   });
@@ -834,17 +1022,18 @@ function toggleSubscribe() {
   const btn = document.getElementById('subBtn');
   const isFollowing = btn.classList.contains('following');
   const ref = db.ref('creators/' + cId + '/followers/' + currentUser.uid);
+  const fListRef = db.ref('users/' + currentUser.uid + '/followingList/' + cId);
 
   if (isFollowing) {
     btn.classList.remove('following');
     btn.innerText = 'Follow';
-    document.getElementById('statFollowing').innerText = '0';
     ref.remove();
+    fListRef.remove();
   } else {
     btn.classList.add('following');
     btn.innerText = 'Following';
-    document.getElementById('statFollowing').innerText = '1';
     ref.set(true);
+    fListRef.set(true);
   }
 }
 
@@ -930,7 +1119,7 @@ function loadStory(storyKey) {
   document.getElementById('navHome').classList.add('active');
 
   playActiveStory();
-  renderYouTubeHomeFeeds('');
+  renderHomeFeeds('');
   syncRealtimeStats();
   window.scrollTo(0, 0);
 }
@@ -970,7 +1159,7 @@ function shareWhatsApp() {
 let searchSaveTimer = null;
 function filterVideos(query) {
   const q = query.trim();
-  renderYouTubeHomeFeeds(q.toLowerCase());
+  renderHomeFeeds(q.toLowerCase());
   clearTimeout(searchSaveTimer);
   if (q.length >= 3 && currentUser) {
     searchSaveTimer = setTimeout(function() {
@@ -979,17 +1168,33 @@ function filterVideos(query) {
   }
 }
 
-function renderYouTubeHomeFeeds(q) {
+function renderHomeFeeds(q) {
+  const shorts2x2 = document.getElementById('homeShorts2x2');
   const longList = document.getElementById('ytLongList');
-  const shortsShelf = document.getElementById('ytShortsShelf');
+  shorts2x2.innerHTML = '';
   longList.innerHTML = '';
-  shortsShelf.innerHTML = '';
 
   Object.keys(allStories).reverse().forEach(function(key) {
     const s = allStories[key];
     if (q && !s.title.toLowerCase().includes(q) && !s.creatorName.toLowerCase().includes(q)) return;
 
-    if (s.type === 'long') {
+    if (s.type === 'short') {
+      const card = document.createElement('div');
+      card.className = 's2-card';
+      card.onclick = function() { switchTab('Shorts'); };
+      const im = document.createElement('img');
+      im.src = s.thumbUrl;
+      const dots = document.createElement('div');
+      dots.className = 's2-dots';
+      dots.innerText = '⋮';
+      const tt = document.createElement('div');
+      tt.className = 's2-title';
+      tt.innerText = s.title;
+      card.appendChild(im);
+      card.appendChild(dots);
+      card.appendChild(tt);
+      shorts2x2.appendChild(card);
+    } else {
       const card = document.createElement('div');
       card.className = 'yt-feed-card';
 
@@ -1017,7 +1222,7 @@ function renderYouTubeHomeFeeds(q) {
       const h4 = document.createElement('h4');
       h4.innerText = s.title;
       const p = document.createElement('p');
-      p.innerText = s.creatorName + ' • ' + (s.summary || '').slice(0, 45) + '...';
+      p.innerText = s.creatorName + ' • ' + (s.summary || '').slice(0, 45);
       txt.appendChild(h4);
       txt.appendChild(p);
 
@@ -1039,18 +1244,6 @@ function renderYouTubeHomeFeeds(q) {
       card.appendChild(th);
       card.appendChild(infoRow);
       longList.appendChild(card);
-    } else {
-      const shelfItem = document.createElement('div');
-      shelfItem.className = 'short-tile';
-      shelfItem.onclick = function() { switchTab('Shorts'); };
-      const im = document.createElement('img');
-      im.src = s.thumbUrl;
-      const tt = document.createElement('div');
-      tt.className = 'short-tile-title';
-      tt.innerText = s.title;
-      shelfItem.appendChild(im);
-      shelfItem.appendChild(tt);
-      shortsShelf.appendChild(shelfItem);
     }
   });
 }
